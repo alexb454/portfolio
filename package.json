@@ -1,0 +1,16 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "alexbristow.ca, plain HTML/CSS/JS with no build step",
+  "scripts": {
+    "start": "browser-sync start --server public --files \"public/**/*.html\" \"public/**/*.css\" \"public/**/*.js\" --no-notify --no-ui --port 3000"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}

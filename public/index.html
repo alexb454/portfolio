@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Bristow – Full-Stack Software Developer | St. John’s, NL, Canada</title>
+<meta name="description" content="Junior to intermediate full-stack developer in St. John’s, NL, open to remote roles across Canada. React, TypeScript, Node.js, AI tools, SEO and web performance.">
+<meta name="author" content="Alex Bristow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://alexbristow.ca/">
+<meta name="theme-color" content="#17303F">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Alex Bristow">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://alexbristow.ca/">
+<meta property="og:title" content="Alex Bristow – Full-Stack Software Developer, Canada">
+<meta property="og:description" content="I build web apps, AI tools and fast, findable websites. Open to junior and intermediate developer roles, remote across Canada or in St. John’s, NL.">
+<meta property="og:image" content="https://alexbristow.ca/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alex Bristow, Full-Stack Software Developer, St. John’s, Newfoundland and Labrador">
+<meta property="profile:first_name" content="Alex">
+<meta property="profile:last_name" content="Bristow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alex Bristow – Full-Stack Software Developer, Canada">
+<meta name="twitter:description" content="I build web apps, AI tools and fast, findable websites. Open to junior and intermediate developer roles across Canada.">
+<meta name="twitter:image" content="https://alexbristow.ca/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://alexbristow.ca/#page",
+      "url": "https://alexbristow.ca/",
+      "name": "Alex Bristow – Full-Stack Software Developer",
+      "inLanguage": "en-CA",
+      "dateModified": "2026-12-07",
+      "mainEntity": { "@id": "https://alexbristow.ca/#alex" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexbristow.ca/#alex",
+      "name": "Alex Bristow",
+      "url": "https://alexbristow.ca/",
+      "image": "https://alexbristow.ca/alex-bristow.jpg",
+      "jobTitle": "Full-Stack Software Developer",
+      "description": "Junior to intermediate full-stack software developer in St. John’s, Newfoundland and Labrador, open to remote roles across Canada. Builds web apps, AI-powered tools and fast, search-friendly websites.",
+      "email": "mailto:alextb44@outlook.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "St. John’s",
+        "addressRegion": "NL",
+        "addressCountry": "CA"
+      },
+      "homeLocation": { "@type": "Place", "name": "St. John’s, Newfoundland and Labrador, Canada" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Keyin College" },
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Software Development diploma", "credentialCategory": "diploma", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Keyin College" } },
+        { "@type": "EducationalOccupationalCredential", "name": "AWS Academy Cloud Foundations", "credentialCategory": "certificate" },
+        { "@type": "EducationalOccupationalCredential", "name": "AWS Academy Cloud Developing", "credentialCategory": "certificate" }
+      ],
+      "knowsAbout": ["React", "TypeScript", "JavaScript", "Node.js", "Express", "Python", "Java", "PostgreSQL", "AWS", "Salesforce", "Talend ETL", "Jest", "Technical SEO", "Web performance", "Core Web Vitals", "Accessibility", "Figma", "AI application development"],
+      "sameAs": [
+        "https://www.linkedin.com/in/alex-bristow-a07b77210/",
+        "https://github.com/alexb454"
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#F7F8F6;--surface:#FFFFFF;--tint1:#DCEEF0;--tint2:#FBEFCF;--ink:#17303F;--muted:#506473;--line:#D3DBDF;
+  --red:#C8372D;--redtext:#A8281F;--yellow:#E8B130;--goldtext:#8A6410;--teal:#1F7A8C;--blue:#3F66A0;--link:#1A6676;
+  --navbg:rgba(247,248,246,.9);--deep:#17303F;--gold:#FFD76A;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wrapw:60rem;
+  --sky1:#BFDDE3;--sky2:#F7DDB4;--hill1:#9CCBD2;--hill2:#4C9AA8;--ground:#1F6F7E;
+  --sea1:#A9D3DB;--sea2:#5FA7B4;--ice:#FFFFFF;--ice2:#D3E9EE;
+  --heading:#0B5363;--cloud:#FFFFFF;
+  color-scheme:light;interpolate-size:allow-keywords;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#7CCBDB;
+  --redtext:#FF8A7E;--goldtext:#F2C35A;--navbg:rgba(16,28,38,.9);--deep:#0B1620;
+  --sky1:#0F2233;--sky2:#3A3F52;--hill1:#1E4A5A;--hill2:#17394A;--ground:#0E2A36;
+  --sea1:#1E4A5A;--sea2:#17394A;--ice:#CFE3EA;--ice2:#9FC2CE;--heading:#FFD76A;--cloud:#3B5066;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#7CCBDB;
+  --redtext:#FF8A7E;--goldtext:#F2C35A;--navbg:rgba(16,28,38,.9);--deep:#0B1620;
+  --sky1:#0F2233;--sky2:#3A3F52;--hill1:#1E4A5A;--hill2:#17394A;--ground:#0E2A36;
+  --sea1:#1E4A5A;--sea2:#17394A;--ice:#CFE3EA;--ice2:#9FC2CE;--heading:#FFD76A;--cloud:#3B5066;color-scheme:dark}
+
+html{scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+@media (min-width:110rem){html{font-size:112.5%}}
+@media (min-width:150rem){html{font-size:125%}}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+svg.deco,.deco{pointer-events:none}
+.wrap{max-width:var(--wrapw);margin:0 auto;padding:0 1.25rem;position:relative}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1,h2,.subhead{color:var(--heading)}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.02em;margin-bottom:.75rem}
+.skip{position:absolute;left:-999px;top:.5rem;z-index:20;background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:6px}
+.skip:focus{left:.5rem}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:1.25rem;padding:.85rem 0;font-weight:500}
+nav a{color:var(--ink);text-decoration:none;position:relative;white-space:nowrap}
+nav a:not(.name):not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-.3rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav a:not(.name):not(.pill):hover::after,nav a.on::after{transform:scaleX(1)}
+nav .name{margin-right:auto;font-family:var(--display);font-weight:700;font-size:1.15rem}
+nav .pill{background:var(--red);color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:600;transition:background .25s}
+nav .pill:hover{background:#9E2A22}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal));transform:scaleX(0);transform-origin:left}
+
+/* Buttons */
+.cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:color-mix(in srgb,var(--surface) 55%,transparent);transition:background .25s,border-color .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:not(.primary):hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* Hero scene */
+.scene{--hw:min(max(56rem,100vw),130rem);--art:calc(var(--hw)*.2143 + 1rem);position:relative;overflow:hidden;display:flex;min-height:calc(100svh - 3.6rem);background:linear-gradient(var(--sky1),var(--sky2))}
+.layer{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.layer>svg{display:block;width:100%;height:calc(var(--art)*1.12)}
+.layer.houses>svg{height:auto;width:var(--hw);flex:none;margin:0 0 .9rem;pointer-events:auto}
+.row .h{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + .15s);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.row .h:hover{transform:translateY(-6px)}
+.row .win{fill:#F7F9FA;transition:fill .6s}
+.row .h:hover .win{fill:#FFD76A}
+@keyframes rise{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+.layer.sun{justify-content:flex-end;align-items:flex-start}
+.sun i{display:block;width:clamp(4rem,8vw,8rem);aspect-ratio:1;border-radius:50%;background:var(--yellow);margin:clamp(1.5rem,7vh,5rem) 7% 0 0;box-shadow:0 0 0 1.2rem color-mix(in srgb,var(--yellow) 22%,transparent)}
+.cloud{position:absolute;height:auto;opacity:.85;animation:drift 60s linear infinite}
+.cloud.c1{width:11rem;top:14%;left:-12rem}
+.cloud.c2{width:7rem;top:28%;left:-8rem;animation-duration:85s;animation-delay:-40s;opacity:.6}
+@keyframes drift{to{transform:translateX(calc(100vw + 24rem))}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:1.9rem;background:var(--ground)}
+.copy{position:relative;z-index:2;flex:1;display:flex;align-items:center;width:100%;padding-top:clamp(1.75rem,5vh,4rem);padding-bottom:calc(var(--art) + 1.25rem)}
+.copy>.wrap{width:100%}
+.hero-grid{display:grid;gap:3rem;width:100%;align-items:center}
+.copy h1{font-size:clamp(2.3rem,min(6vw,8.5vh),4.3rem);font-weight:700;letter-spacing:-.025em;max-width:15ch}
+.copy p.intro{max-width:36rem;font-size:clamp(1.05rem,2vw,1.2rem);margin:1.1rem 0 1.6rem}
+.badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--surface);border:1px solid var(--line);padding:.4rem .9rem;border-radius:999px;font-size:.92rem;font-weight:600;margin:0 0 1.1rem}
+.badge i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:#2E9E5B;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(46,158,91,.55)}80%,100%{box-shadow:0 0 0 .6rem rgba(46,158,91,0)}}
+
+/* Code editor card */
+.codecard{display:none;margin:0;background:#0F1F2B;color:#D7E3EA;border-radius:14px;box-shadow:0 30px 60px -25px rgba(10,25,35,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;transform:rotate(1.5deg);animation:float 7s ease-in-out infinite}
+.cc-bar{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem;background:#0A1720;font:500 .8rem var(--mono);color:#8FA6B5}
+.cc-bar i{width:.65rem;height:.65rem;border-radius:50%;background:#C8372D}.cc-bar i:nth-child(2){background:#E8B130}.cc-bar i:nth-child(3){background:#2E9E5B}
+.cc-bar span{margin-left:.6rem}
+.codecard pre{margin:0;padding:1.1rem 1.25rem 1.3rem;font:500 .9rem/1.75 var(--mono);white-space:pre;overflow:hidden}
+.codecard .l{display:block}
+.k{color:#FF8A7E}.s{color:#FFD76A}.p{color:#7CCBDB}.b{color:#9BE0B0}.c{color:#6F8899}
+.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.2em;background:#FFD76A;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes float{0%,100%{transform:rotate(1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-10px)}}
+@media (min-width:75rem) and (min-height:50rem){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 23rem}
+  .codecard{display:block}
+}
+
+/* Sections */
+.band{padding:5.5rem 0;position:relative}
+.band.white{background:var(--surface)}.band.t1{background:var(--tint1)}.band.t2{background:var(--tint2)}
+.eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--redtext)}
+.eyebrow::before{content:"";width:1.75rem;height:2px;background:currentColor}
+.lead{color:var(--muted);max-width:42rem;margin:0 0 2.25rem;font-size:1.12rem}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w>span{display:inline-block}
+
+/* Faint code backgrounds */
+.codebg{position:absolute;inset:0;margin:0;overflow:hidden;font:500 .9rem/1.8 var(--mono);white-space:pre;color:rgba(255,255,255,.075);user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 55%);mask-image:linear-gradient(90deg,transparent 5%,#000 55%)}
+.codebg .k{color:rgba(255,138,126,.16)}.codebg .s{color:rgba(255,215,106,.15)}.codebg .c{color:rgba(255,255,255,.07)}
+.codebg>span{display:block;padding:1.5rem 0 0 46%}
+
+/* Stats */
+.stats-band{position:relative;overflow:hidden;background:var(--deep);color:#EAF0F4;padding:3.75rem 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.5rem;margin:0}
+.stat{display:flex;flex-direction:column;border-left:2px solid rgba(255,255,255,.18);padding-left:1rem}
+.stat dt{order:2;color:#C9D6DF;font-size:.98rem;line-height:1.4}
+.stat dd{margin:0 0 .35rem;font:700 clamp(2.6rem,6vw,4rem)/1 var(--display);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* Work */
+#work::before{content:"";position:absolute;right:0;top:0;width:min(34rem,55%);height:26rem;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 70%);pointer-events:none}
+.sites{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.sites li{border-bottom:1px solid var(--line)}
+.sites a{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1.15rem .25rem;text-decoration:none;color:var(--ink);transition:background .25s ease,padding .3s ease}
+.sites a:hover{background:var(--bg);padding-left:1.1rem}
+.sites strong{font-family:var(--display);font-size:1.3rem}
+.sites span{color:var(--muted);grid-column:1}
+.sites em{grid-row:1;grid-column:2;font-style:normal;color:var(--link);font-weight:600;align-self:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sites a:hover em{transform:translateX(-6px)}
+.subhead{font-size:clamp(1.5rem,3vw,2rem);margin:4rem 0 .5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1rem}
+.card{--c:var(--teal);background:var(--bg);border-radius:14px;padding:1.4rem 1.4rem 1.5rem;border-top:4px solid var(--c);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(23,48,63,.45)}
+.card .n,.pcard .where{color:var(--ct,var(--c))}
+.card .n{font:700 .9rem var(--display)}
+.card h3{font-size:1.2rem;margin:.35rem 0 .5rem}
+.card p{margin:0;color:var(--muted)}
+.c-red{--c:var(--red);--ct:var(--redtext)}.c-yellow{--c:#B58415;--ct:var(--goldtext)}.c-teal{--c:var(--teal)}.c-blue{--c:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.card,.pcard){--ct:color-mix(in srgb,var(--c) 45%,#fff)}}
+:root[data-theme="dark"] :is(.card,.pcard){--ct:color-mix(in srgb,var(--c) 45%,#fff)}
+
+/* Projects */
+.projects{position:relative;background:var(--tint1);padding:5.5rem 0 11rem;overflow:hidden}
+.projects>*{position:relative;z-index:1}
+.projects>.sea{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(9rem,24vw,17rem);z-index:0}
+.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.25rem;max-width:var(--wrapw);margin:0 auto;padding:0 1.25rem}
+.pcard{--c:var(--teal);position:relative;overflow:hidden;background:var(--surface);border-radius:18px;padding:1.75rem;display:flex;flex-direction:column;gap:.7rem;min-height:21rem;box-shadow:0 18px 40px -30px rgba(23,48,63,.5)}
+.pcard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.pcard .num{position:absolute;right:1.1rem;top:.2rem;font:700 6.5rem/1 var(--display);color:var(--c);opacity:.14}
+.pcard .where{font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pcard h3{font-size:1.55rem;max-width:14ch}
+.pcard p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding:0;list-style:none}
+.tags li{font-size:.8rem;font-weight:500;padding:.2rem .65rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.pcard.ask{background:var(--deep);color:#EAF0F4;justify-content:center}
+.pcard.ask h3{color:var(--gold)}
+.pcard.ask::after{background:var(--gold)}
+.pcard.ask p{color:#C9D6DF}
+.pcard.ask .btn{border-color:var(--gold);background:var(--gold);color:#17303F;align-self:flex-start;margin-top:.5rem}
+.pcard.ask .btn:hover{background:#fff;border-color:#fff}
+.hs{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0 clamp(8rem,17vw,13rem)}
+.hs .track{display:flex;width:max-content;max-width:none;margin:0;gap:1.5rem;padding:0 max(1.25rem,calc((100vw - var(--wrapw))/2 + 1.25rem))}
+.hs .pcard{width:min(25rem,36vw);flex:none}
+.hint{display:none;margin:1.5rem 0 0;color:var(--muted);font-size:.95rem}
+.hs .hint{display:block}
+
+/* AI frame */
+.expand{position:relative;height:100svh;min-height:38rem;background:var(--bg)}
+.frame{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#1F7A8C,#14515F 62%,#17303F);color:#fff;display:flex;align-items:center}
+.frame .codebg{color:rgba(255,255,255,.09);-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+.frame .codebg>span{padding:0 0 0 52%}
+.frame .inner{width:100%;position:relative}
+.frame .eyebrow{color:var(--gold)}
+.frame h2{color:#FFE7A6}
+.frame .lead{color:#DCEEF0}
+.trio{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.trio h3{font-size:1.2rem;margin-bottom:.4rem}.trio p{margin:0;color:var(--muted)}
+.trio>div{border-top:4px solid var(--red);padding-top:.85rem}.trio>div:nth-child(2){border-color:var(--yellow)}.trio>div:nth-child(3){border-color:var(--teal)}
+.frame .trio p{color:#DCEEF0}.frame .trio h3{color:#fff}.frame .trio>div:nth-child(3){border-color:#7CCBDB}
+
+/* Marquee */
+.marquee{overflow:hidden;background:var(--yellow);color:#17303F;border-block:2px solid #17303F;padding:1.25rem 0}
+.mq-track{display:flex;width:max-content}
+.mq-track span{font:700 clamp(1.6rem,4vw,2.6rem)/1 var(--display);padding-right:2.25rem;white-space:nowrap}
+.mq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #17303F}
+
+/* Skills (dropdowns) */
+.acc{display:grid;gap:.75rem;align-items:start}
+@media (min-width:48rem){.acc{grid-template-columns:1fr 1fr}}
+.skill{background:var(--bg);border:1px solid var(--line);border-radius:12px;transition:border-color .25s,box-shadow .25s}
+.skill:hover{border-color:var(--teal)}
+.skill[open]{box-shadow:0 16px 34px -26px rgba(23,48,63,.5);border-color:var(--teal)}
+.skill summary{list-style:none;cursor:pointer;padding:1rem 3.2rem 1rem 1.15rem;position:relative;display:block}
+.skill summary::-webkit-details-marker{display:none}
+.skill summary::after{content:"";position:absolute;right:1.15rem;top:50%;width:.7rem;height:.7rem;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.skill[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
+.skill summary b{display:block;font:700 1.15rem/1.2 var(--display)}
+.skill::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+.skill[open]::details-content{block-size:auto}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0 1.15rem 1.15rem}
+.chips li{padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.93rem}
+
+/* Experience + lighthouse */
+.exp-grid{display:grid;gap:3rem}
+.lighthouse{display:none}
+@media (min-width:64rem){
+  .exp-grid{grid-template-columns:minmax(0,1fr) 15rem}
+  .lighthouse{display:block;position:sticky;top:6rem;width:100%;height:auto;overflow:visible}
+}
+.lh-glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.tl{position:relative;padding-left:2.4rem}
+.tl ol{list-style:none;margin:0;padding:0}
+.tl::before,.tl .fill{content:"";position:absolute;left:.5rem;top:.5rem;bottom:2.5rem;width:3px;border-radius:3px;background:var(--line)}
+.tl .fill{background:var(--red);transform-origin:top}
+.tl-item{position:relative;padding-bottom:2.75rem}
+.tl-item::before{content:"";position:absolute;left:-2.35rem;top:.3rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--red);border:3px solid var(--tint2);transition:background .4s,transform .4s}
+.anim .tl-item:not(.lit)::before{background:var(--line)}
+.tl-item.lit::before{transform:scale(1.15)}
+.tl-item time{font-size:.92rem;color:var(--muted);font-weight:600}
+.tl-item h3{font-size:clamp(1.3rem,2.6vw,1.6rem);margin:.25rem 0 .15rem}
+.tl-item .co{color:var(--link);font-weight:600;margin:0 0 .75rem}
+.tl-item ul{list-style:disc;margin:0;padding-left:1.1rem;color:var(--muted);max-width:44rem}
+.tl-item li{margin:0 0 .4rem}
+.tl-item li b{color:var(--ink);font-weight:600}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-top:1.25rem}
+.edu div{background:var(--bg);padding:1rem 1.1rem;border-radius:10px}
+.edu b{display:block;font-family:var(--display)}.edu span{color:var(--muted);font-size:.95rem}
+.edu-h{font-size:1.6rem;margin:1rem 0 0}
+
+/* About */
+.about{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
+.about img{width:11rem;height:11rem;border-radius:50%;object-fit:cover;border:4px solid var(--yellow);box-shadow:0 0 0 8px var(--tint1)}
+.about .text p{max-width:40rem;margin:0 0 1rem;font-size:1.1rem}
+
+/* Footer */
+footer{position:relative;overflow:hidden;background:var(--deep);color:#EAF0F4;padding:6rem 0 3rem}
+footer .wrap{z-index:1}
+footer h2{color:var(--gold);font-size:clamp(3rem,10vw,6.5rem);letter-spacing:-.03em;margin-bottom:1rem}
+footer p{max-width:36rem;color:#C9D6DF;font-size:1.15rem;margin:0 0 2rem}
+footer a{color:var(--gold)}
+footer .mail{display:inline-block;font:700 clamp(1.3rem,3.6vw,2.2rem)/1.2 var(--display);text-decoration:none;border-bottom:3px solid var(--gold);padding-bottom:.2rem;transition:color .25s,border-color .25s;overflow-wrap:anywhere}
+footer .mail:hover{color:#fff;border-color:#fff}
+footer .links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:1.1rem;margin:2.25rem 0 3.5rem}
+footer small{color:#A9BCCB}
+.signal{position:absolute;right:0;bottom:0;width:min(62rem,78%);height:auto}
+.star{animation:tw 3s ease-in-out infinite}.star:nth-child(2n){animation-delay:-1.2s}.star:nth-child(3n){animation-delay:-2.1s}
+@keyframes tw{50%{opacity:.25}}
+
+/* Responsive */
+@media (max-width:64rem){.scene{min-height:0}.stats-band .codebg{display:none}.frame .codebg>span{padding-left:40%}}
+@media (max-width:52rem){nav a.resume,nav a[href="#about"]{display:none}}
+@media (max-width:40rem){
+  .wrap,.track{padding-left:1rem;padding-right:1rem}
+  nav{gap:.6rem;font-size:.84rem;padding:.7rem 0}
+  nav .name{font-size:1rem}
+  nav a[href^="#"]:not(.name){display:none}
+  nav .pill{padding:.35rem .75rem}
+  .band{padding:3.75rem 0}
+  .projects{padding:3.75rem 0 8rem}
+  .cta .btn{padding:.7rem 1.05rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .expand{height:auto;min-height:100svh}
+  .frame{position:relative;padding:3.5rem 0;min-height:100svh}
+  .codebg>span,.frame .codebg>span{padding-left:30%}
+  .sites a{grid-template-columns:1fr}
+  .sites em{grid-row:auto;grid-column:1}
+  .about{grid-template-columns:1fr;gap:1.5rem}
+  .about img{width:8rem;height:8rem}
+  .pcard{min-height:0}
+  .signal{width:130%;right:-30%;opacity:.7}
+  .frame .codebg{opacity:.45}
+  .layer.sun{align-items:flex-end}
+  .sun i{width:4.5rem;margin:0 6% calc(var(--art)*.78) 0}
+}
+@media (min-width:40.01rem) and (max-width:64rem){.expand{min-height:34rem}.stats{grid-template-columns:1fr 1fr}}
+@media (min-width:90rem){:root{--wrapw:68rem}}
+@media (prefers-reduced-motion:reduce){
+  .row .h,.badge i,.cloud,.codecard,.caret,.lh-glow,.star{animation:none}
+  .cloud{display:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+<header class="top"><div class="wrap">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Alex Bristow</a>
+    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a class="resume" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="mailto:alextb44@outlook.com">Email me</a>
+  </nav>
+</div><div class="progress" aria-hidden="true"><i></i></div></header>
+
+<main id="top">
+  <div class="hero2" id="hero"><div class="scene">
+    <div class="layer sun deco" data-speed=".55" aria-hidden="true"><i></i></div>
+    <svg class="cloud c1 deco" viewBox="0 0 120 48" aria-hidden="true"><path d="M14 44h92a14 14 0 0 0 0-28 22 22 0 0 0-40-8 18 18 0 0 0-30 10A13 13 0 0 0 14 44z" fill="var(--cloud)"/></svg>
+    <svg class="cloud c2 deco" viewBox="0 0 120 48" aria-hidden="true"><path d="M14 44h92a14 14 0 0 0 0-28 22 22 0 0 0-40-8 18 18 0 0 0-30 10A13 13 0 0 0 14 44z" fill="var(--cloud)"/></svg>
+    <div class="layer deco" data-speed=".38" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 230 C220 120 380 140 560 210 S960 90 1180 170 1360 190 1440 150 V400 H0Z" fill="var(--hill1)"/></svg></div>
+    <div class="layer deco" data-speed=".22" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 270 C260 200 420 230 640 270 S1060 190 1260 250 1400 260 1440 240 V400 H0Z" fill="var(--hill2)"/></svg></div>
+    <div class="layer houses deco" data-speed=".1"><svg class="row" viewBox="0 0 700 150" role="img" aria-label="A row of colourful houses, a nod to St. John’s Jellybean Row">
+      <rect x="0" y="146" width="700" height="4" fill="#12344D" opacity=".12"/>
+      <g class="h" style="--i:0"><rect x="84" y="24" width="10" height="26" fill="#5A1A15"/><polygon points="10,60 60,20 110,60" fill="#8E2820"/><rect x="10" y="60" width="100" height="86" fill="#C8372D"/><rect class="win" x="24" y="74" width="16" height="16"/><rect class="win" x="80" y="74" width="16" height="16"/><rect x="50" y="100" width="22" height="46" fill="#F7F9FA"/></g>
+      <g class="h" style="--i:1"><polygon points="115,70 160,34 205,70" fill="#B58415"/><rect x="115" y="70" width="90" height="76" fill="#E8B130"/><rect class="win" x="132" y="90" width="20" height="20"/><rect class="win" x="168" y="90" width="20" height="20"/><rect x="150" y="120" width="20" height="26" fill="#8E2820"/></g>
+      <g class="h" style="--i:2"><polygon points="210,48 265,6 320,48" fill="#14515F"/><rect x="210" y="48" width="110" height="98" fill="#1F7A8C"/><rect class="win" x="228" y="62" width="18" height="22"/><rect class="win" x="284" y="62" width="18" height="22"/><rect x="252" y="104" width="22" height="42" fill="#F7F9FA"/></g>
+      <g class="h" style="--i:3"><polygon points="325,64 372,28 419,64" fill="#3B5B8C"/><rect x="325" y="64" width="94" height="82" fill="#4F78B5"/><rect class="win" x="345" y="86" width="20" height="20"/><rect class="win" x="379" y="86" width="20" height="20"/><rect x="362" y="118" width="20" height="28" fill="#E8B130"/></g>
+      <g class="h" style="--i:4"><rect x="490" y="22" width="10" height="26" fill="#5A1A15"/><polygon points="424,54 475,14 526,54" fill="#8E2820"/><rect x="424" y="54" width="102" height="92" fill="#D9573E"/><rect class="win" x="438" y="68" width="16" height="18"/><rect class="win" x="496" y="68" width="16" height="18"/><rect x="465" y="102" width="20" height="44" fill="#F7F9FA"/></g>
+      <g class="h" style="--i:5"><polygon points="531,68 578,32 625,68" fill="#B58415"/><rect x="531" y="68" width="94" height="78" fill="#E8B130"/><rect class="win" x="549" y="88" width="20" height="20"/><rect class="win" x="587" y="88" width="20" height="20"/><rect x="568" y="120" width="20" height="26" fill="#1F7A8C"/></g>
+      <g class="h" style="--i:6"><polygon points="630,58 665,28 700,58" fill="#14515F"/><rect x="630" y="58" width="70" height="88" fill="#1F7A8C"/><rect class="win" x="646" y="76" width="16" height="18"/><rect x="668" y="110" width="18" height="36" fill="#F7F9FA"/></g>
+    </svg></div>
+    <div class="ground deco" aria-hidden="true"></div>
+    <div class="copy" data-copy><div class="wrap"><div class="hero-grid">
+      <div>
+        <p class="badge"><i aria-hidden="true"></i>Open to junior–intermediate roles across Canada</p>
+        <h1>I build web apps and AI tools people actually use.</h1>
+        <p class="intro">I’m Alex Bristow, a full-stack developer in St. John’s, NL, with five years in tech. I’ve shipped student platforms, AI tools and six overhauled websites, each from first sketch to launch.</p>
+        <div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn" href="mailto:alextb44@outlook.com">Email me</a></div>
+      </div>
+      <figure class="codecard" aria-hidden="true">
+        <div class="cc-bar"><i></i><i></i><i></i><span>alex.ts</span></div>
+<pre><code><span class="l"><span class="k">const</span> alex = {</span><span class="l">  role: <span class="s">"Full-stack developer"</span>,</span><span class="l">  level: <span class="s">"Junior → Intermediate"</span>,</span><span class="l">  based: <span class="s">"St. John’s, NL"</span>,</span><span class="l">  openTo: [<span class="s">"Remote · Canada"</span>, <span class="s">"On-site"</span>],</span><span class="l">  stack: [<span class="p">React</span>, <span class="p">TypeScript</span>, <span class="p">Node</span>],</span><span class="l">  available: <span class="b">true</span>,</span><span class="l">};</span><span class="l"><span class="c">// let’s talk</span> <span class="caret"></span></span></code></pre>
+      </figure>
+    </div></div></div>
+  </div></div>
+
+  <section class="stats-band" aria-label="At a glance">
+<pre class="codebg deco" aria-hidden="true"><span><span class="c">// sitemap.ts</span>
+<span class="k">export async function</span> buildSitemap(pages: Page[]) {
+  <span class="k">const</span> urls = pages
+    .filter((p) =&gt; p.indexable)
+    .map((p) =&gt; <span class="s">`&lt;url&gt;&lt;loc&gt;${canonical(p.slug)}&lt;/loc&gt;&lt;/url&gt;`</span>);
+  <span class="k">return</span> wrapUrlset(urls.join(<span class="s">"\n"</span>));
+}
+
+app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> student = <span class="k">await</span> db.students.upsert(req.body);
+  res.status(201).json({ id: student.id });
+});</span></pre>
+    <div class="wrap">
+      <dl class="stats">
+        <div class="stat"><dt>years in tech, from AWS Academy to production code</dt><dd><span data-count="5">5</span></dd></div>
+        <div class="stat"><dt>years shipping software at Keyin College</dt><dd><span data-count="3.5" data-dec="1">3.5</span></dd></div>
+        <div class="stat"><dt>live websites audited and overhauled</dt><dd><span data-count="6">6</span></dd></div>
+        <div class="stat"><dt>years leading retail teams before code</dt><dd><span data-count="8">8</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band white" id="work"><div class="wrap">
+    <p class="eyebrow">01 · Web work</p>
+    <h2 class="split">Six live websites, audited and overhauled</h2>
+    <p class="lead">Keyin College runs a family of sites for its programs, campuses and international students. I audited all six, turned the findings into an action plan, then led the technical overhaul: structure, search visibility, performance and tracking. They’re live, so have a look.</p>
+    <ul class="sites">
+      <li><a href="https://keyin.com/college" target="_blank" rel="noopener"><strong>Keyin College</strong><em>Visit site ↗</em><span>The main college site for programs, admissions and student services, and the hub of the overhaul.</span></a></li>
+      <li><a href="https://keyininternational.com/" target="_blank" rel="noopener"><strong>Keyin International</strong><em>Visit site ↗</em><span>Recruits international students to study in Newfoundland and Labrador.</span></a></li>
+      <li><a href="https://hsw.keyin.com/" target="_blank" rel="noopener"><strong>Keyin HSW</strong><em>Visit site ↗</em><span>A program site built to turn visitors into applicants.</span></a></li>
+      <li><a href="https://edanl.keyin.com/" target="_blank" rel="noopener"><strong>Keyin EDANL</strong><em>Visit site ↗</em><span>A program site with clear, direct paths to apply.</span></a></li>
+      <li><a href="https://nlda-doa.keyin.com/" target="_blank" rel="noopener"><strong>NLDA × Keyin: Dental Office Administration</strong><em>Visit site ↗</em><span>Landing page for a free dental workforce micro-credential, built with the NL Dental Association.</span></a></li>
+      <li><a href="https://nlda-ortho.keyin.com/" target="_blank" rel="noopener"><strong>NLDA × Keyin: Orthodontic</strong><em>Visit site ↗</em><span>Landing page for an orthodontic micro-credential, built with the NL Dental Association.</span></a></li>
+    </ul>
+
+    <h3 class="subhead">What I delivered</h3>
+    <p class="lead">The audit became an action plan, and the action plan became shipped work.</p>
+    <div class="cards">
+      <article class="card c-red reveal"><span class="n">01</span><h3>Structure and crawlability</h3><p>Semantic HTML, a cleaner site hierarchy and URL structure, 301 redirects for mixed-case URLs, canonical tags, an XML sitemap, robots.txt and corrected heading order.</p></article>
+      <article class="card c-yellow reveal"><span class="n">02</span><h3>Structured data and search</h3><p>Schema for the organization, courses, programs, campuses, FAQs and breadcrumbs. Rewritten titles and meta descriptions, a keyword review, and Google Search Console and Bing Webmaster Tools set up.</p></article>
+      <article class="card c-teal reveal"><span class="n">03</span><h3>Performance</h3><p>A Core Web Vitals project across the sites, responsive fixes such as the homepage banner overflow, and less reliance on hover so pages work properly on touch screens.</p></article>
+      <article class="card c-blue reveal"><span class="n">04</span><h3>Tracking and monitoring</h3><p>Verified GA4 and Meta Pixel data, removed an outdated analytics tag, and added Microsoft Clarity heatmaps and New Relic error monitoring.</p></article>
+      <article class="card c-red reveal"><span class="n">05</span><h3>Conversion and lead attribution</h3><p>Stronger inquiry-focused calls to action, tap-to-call phone numbers, and campus and program URLs so every lead can be traced back to its campus.</p></article>
+    </div>
+  </div></section>
+
+  <section class="projects" id="projects">
+    <svg class="sea deco" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 175 C240 150 480 200 720 172 S1200 150 1440 176 V300 H0Z" fill="var(--sea1)"/>
+      <g class="bergs">
+        <path d="M150 182 L150 182 L260 250 L180 255Z" fill="var(--ice)" opacity=".3"/>
+        <polygon points="120,182 160,120 185,135 215,90 250,140 290,182" fill="var(--ice)"/>
+        <polygon points="215,90 250,140 290,182 232,182" fill="var(--ice2)"/>
+        <polygon points="120,182 290,182 262,240 152,250" fill="var(--ice)" opacity=".28"/>
+        <polygon points="610,178 632,150 652,160 676,178" fill="var(--ice)"/>
+        <polygon points="652,160 676,178 650,178" fill="var(--ice2)"/>
+        <polygon points="1000,176 1040,108 1070,124 1110,58 1150,98 1175,92 1230,176" fill="var(--ice)"/>
+        <polygon points="1110,58 1150,98 1175,92 1230,176 1130,176" fill="var(--ice2)"/>
+        <polygon points="1000,176 1230,176 1192,252 1040,258" fill="var(--ice)" opacity=".28"/>
+      </g>
+      <path d="M0 214 C300 192 520 236 820 212 S1260 198 1440 218 V300 H0Z" fill="var(--sea2)" opacity=".92"/>
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">02 · Products</p>
+      <h2 class="split">Key projects</h2>
+      <p class="lead">Software I helped design, build and ship, from scoping to launch.</p>
+    </div>
+    <div class="track">
+      <article class="pcard c-red"><span class="num" aria-hidden="true">1</span><span class="where">Keyin College</span><h3>MyKeyin student app</h3><p>The app students use for registration, their accounts and tracking micro-credentials. I built features across the front end, back end, APIs and database.</p><ul class="tags"><li>Full-stack</li><li>APIs</li><li>Databases</li></ul></article>
+      <article class="pcard c-yellow"><span class="num" aria-hidden="true">2</span><span class="where">Keyin Workforce</span><h3>Digital registration</h3><p>Online sign-up workflows for micro-credential and international students, plus enhancements to the college’s learning management system.</p><ul class="tags"><li>Workflows</li><li>Forms</li><li>LMS</li></ul></article>
+      <article class="pcard c-teal"><span class="num" aria-hidden="true">3</span><span class="where">Keyin College</span><h3>AI tools and automation</h3><p>AI-powered tools, prototypes and automation built for real staff and students, then integrated into the systems they already use.</p><ul class="tags"><li>AI integration</li><li>Prototyping</li><li>Automation</li></ul></article>
+      <article class="pcard c-blue"><span class="num" aria-hidden="true">4</span><span class="where">Keyin College</span><h3>Six-site audit and overhaul</h3><p>Reworked site structure, URLs, schema markup, performance and analytics across six live websites, and set up the monitoring to keep them healthy.</p><ul class="tags"><li>Technical SEO</li><li>Core Web Vitals</li><li>GA4</li></ul></article>
+      <article class="pcard c-red"><span class="num" aria-hidden="true">5</span><span class="where">ClearRisk</span><h3>AWS-to-Salesforce document linking</h3><p>Helped build a service linking documents in AWS to Salesforce records, with 4–20 file batch upload. Also automated Talend ETL migrations across up to 18 related Salesforce objects.</p><ul class="tags"><li>AWS</li><li>Salesforce</li><li>Talend ETL</li></ul></article>
+      <article class="pcard ask"><h3>Want to hear more?</h3><p>These were built for employers, so the code stays with them. I’m happy to talk through the problems, my role, the decisions I made and what I learned.</p><a class="btn" href="mailto:alextb44@outlook.com">Email me</a></article>
+    </div>
+    <div class="wrap"><p class="hint" aria-hidden="true">Keep scrolling to move through the projects →</p></div>
+  </section>
+
+  <section class="expand" id="ai"><div class="frame">
+<pre class="codebg deco" aria-hidden="true"><span><span class="c">// MicroCredentialCard.tsx</span>
+<span class="k">export function</span> MicroCredentialCard({ course, progress }: Props) {
+  <span class="k">return</span> (
+    &lt;Card title={course.name}&gt;
+      &lt;Progress value={progress} label={<span class="s">`${progress}% complete`</span>} /&gt;
+    &lt;/Card&gt;
+  );
+}
+
+<span class="c">// summarize.ts</span>
+<span class="k">const</span> reply = <span class="k">await</span> ai.messages.create({
+  messages: [{ role: <span class="s">"user"</span>, content: inquiry.text }],
+});
+<span class="k">await</span> crm.notes.add(inquiry.id, reply.text);
+
+<span class="k">const</span> schema = {
+  <span class="s">"@type"</span>: <span class="s">"CollegeOrUniversity"</span>,
+  address: { addressLocality: <span class="s">"St. John’s"</span>, addressRegion: <span class="s">"NL"</span> },
+};
+
+<span class="k">test</span>(<span class="s">"registers a student"</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> res = <span class="k">await</span> request(app).post(<span class="s">"/api/register"</span>).send(fixture);
+  expect(res.status).toBe(201);
+});</span></pre>
+    <div class="inner"><div class="wrap">
+      <p class="eyebrow">How I work</p>
+      <h2 class="split">Built by hand, sped up by AI</h2>
+      <p class="lead">This site is hand-written HTML, CSS and JavaScript, with no template or site builder. AI is part of how I work every day, and part of what I build.</p>
+      <div class="trio">
+        <div><h3>AI in the product</h3><p>I build and integrate AI-powered tools and automation that real users rely on.</p></div>
+        <div><h3>AI in the workflow</h3><p>Claude, Cursor and GitHub Copilot help me prototype, test and ship faster.</p></div>
+        <div><h3>People first</h3><p>Eight years leading retail teams taught me how people really use things, and that shapes every screen I build.</p></div>
+      </div>
+    </div></div>
+  </div></section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Express</span><span>Figma</span><span>Jest</span><span>Salesforce</span><span>Technical SEO</span><span>AI tools</span>
+    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Express</span><span>Figma</span><span>Jest</span><span>Salesforce</span><span>Technical SEO</span><span>AI tools</span>
+  </div></div>
+
+  <section class="band white" id="skills"><div class="wrap">
+    <p class="eyebrow">03 · Toolkit</p>
+    <h2 class="split">Skills and tools</h2>
+    <p class="lead">Strongest on the front end, comfortable across the stack. Open a group to see everything in it.</p>
+    <div class="acc">
+      <details class="skill"><summary><b>Front end</b></summary><ul class="chips"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive design</li></ul></details>
+      <details class="skill"><summary><b>Back end</b></summary><ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>Java</li><li>REST APIs</li><li>System integrations</li></ul></details>
+      <details class="skill"><summary><b>Data and integration</b></summary><ul class="chips"><li>PostgreSQL</li><li>Salesforce</li><li>Talend ETL</li><li>Data migration</li></ul></details>
+      <details class="skill"><summary><b>Web quality</b></summary><ul class="chips"><li>Technical SEO</li><li>Core Web Vitals</li><li>Accessibility</li><li>Mobile optimization</li><li>GA4</li></ul></details>
+      <details class="skill"><summary><b>AI</b></summary><ul class="chips"><li>AI app development</li><li>AI integration</li><li>Automation</li><li>Claude</li><li>ChatGPT</li><li>Cursor</li><li>GitHub Copilot</li></ul></details>
+      <details class="skill"><summary><b>Cloud, testing and tools</b></summary><ul class="chips"><li>AWS</li><li>Git and GitHub</li><li>Deployment</li><li>Jest</li><li>Debugging</li><li>QA testing</li></ul></details>
+      <details class="skill"><summary><b>Design</b></summary><ul class="chips"><li>Figma</li><li>UI/UX</li><li>Wireframing</li><li>Prototyping</li><li>Graphic design</li></ul></details>
+      <details class="skill"><summary><b>Leadership</b></summary><ul class="chips"><li>Project ownership</li><li>Requirements gathering</li><li>Stakeholder communication</li><li>Team leadership</li><li>Training</li></ul></details>
+    </div>
+  </div></section>
+
+  <section class="band t2" id="experience"><div class="wrap">
+    <p class="eyebrow">04 · Career</p>
+    <h2 class="split">Experience</h2>
+    <p class="lead">From running retail teams to shipping production software.</p>
+    <div class="exp-grid">
+    <div class="tl"><ol>
+      <li class="tl-item">
+        <time>May 2023 – November 2026</time>
+        <h3>Software Developer</h3>
+        <p class="co">Keyin College and Keyin Workforce · St. John’s, NL</p>
+        <ul>
+          <li><b>AI development:</b> built and integrated AI-powered tools, prototypes and automation.</li>
+          <li><b>Full-stack development:</b> shipped front-end and back-end features, APIs and database integrations.</li>
+          <li><b>Student platforms:</b> built MyKeyin features, digital registration systems and LMS enhancements.</li>
+          <li><b>Websites:</b> built responsive institutional sites and conversion-focused landing pages.</li>
+          <li><b>Audit and overhaul:</b> audited six websites and led the overhaul of their structure, search visibility, performance and tracking.</li>
+          <li><b>Design and ownership:</b> designed interfaces in Figma and led projects from scoping to launch across departments.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <time>May 2022 – December 2022</time>
+        <h3>Software Developer (contract)</h3>
+        <p class="co">ClearRisk</p>
+        <ul>
+          <li>Helped build an AWS-to-Salesforce document-linking service, including 4–20 file batch upload.</li>
+          <li>Automated Salesforce data migrations with Talend ETL across up to 18 related objects.</li>
+          <li>Wrote technical documentation and ETL training materials for the team.</li>
+        </ul>
+      </li>
+      <li class="tl-item">
+        <time>August 2013 – August 2021</time>
+        <h3>Supervisor, Retail Management and Operations</h3>
+        <p class="co">Dominion</p>
+        <ul>
+          <li>Led staff and daily operations, including scheduling, timekeeping and delegation.</li>
+          <li>Trained team members on procedures and service standards.</li>
+          <li>Handled inventory, customer service and conflict resolution, and learned how real users behave.</li>
+        </ul>
+      </li>
+      <li class="tl-item" style="padding-bottom:0">
+        <h3 class="edu-h">Education</h3>
+        <div class="edu">
+          <div><b>Software Development diploma</b><span>Keyin College, St. John’s · December 2021</span></div>
+          <div><b>AWS Academy Cloud Foundations</b><span>June 2021</span></div>
+          <div><b>AWS Academy Cloud Developing</b><span>August 2020</span></div>
+        </div>
+      </li>
+    </ol>
+    <span class="fill" aria-hidden="true"></span></div>
+    <svg class="lighthouse deco" viewBox="0 0 240 430" aria-hidden="true">
+      <defs><linearGradient id="beamg" x1="0" x2="1"><stop offset="0" stop-color="#FFD76A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD76A" stop-opacity="0"/></linearGradient></defs>
+      <g class="beam"><polygon points="120,102 520,20 520,190" fill="url(#beamg)"/></g>
+      <path d="M150 40 q6 -6 12 0 q6 -6 12 0 M182 70 q5 -5 10 0 q5 -5 10 0" stroke="#17303F" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>
+      <polygon points="85,360 97,130 143,130 155,360" fill="#F7F9FA"/>
+      <polygon points="97,130 143,130 144.4,160 95.6,160" fill="#C8372D"/>
+      <polygon points="93.9,200 146.1,200 147.7,230 92.3,230" fill="#C8372D"/>
+      <polygon points="89.7,280 150.3,280 151.9,310 88.1,310" fill="#C8372D"/>
+      <polygon points="85,360 120,360 120,130 97,130" fill="#17303F" opacity=".07"/>
+      <rect x="88" y="120" width="64" height="10" rx="2" fill="#17303F"/>
+      <rect x="102" y="88" width="36" height="32" fill="#FFD76A" class="lh-glow"/>
+      <path d="M114 88 v32 M126 88 v32" stroke="#17303F" stroke-width="2"/>
+      <polygon points="98,88 120,64 142,88" fill="#8E2820"/>
+      <circle cx="120" cy="61" r="4" fill="#17303F"/>
+      <rect x="112" y="328" width="16" height="32" rx="8" fill="#17303F"/>
+      <path d="M10 430 L32 378 L78 356 L120 362 L172 350 L214 376 L236 430Z" fill="#4A5D6A"/>
+      <path d="M78 356 L120 362 L104 390 L60 396Z" fill="#3A4C58"/>
+      <path d="M0 405 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V430 H0Z" fill="#1F7A8C"/>
+    </svg>
+    </div>
+  </div></section>
+
+  <section class="band white" id="about"><div class="wrap">
+    <div class="about">
+      <img src="alex-bristow.jpg" width="168" height="168" alt="Alex Bristow" loading="lazy" decoding="async">
+      <div class="text">
+        <p class="eyebrow">05 · About</p>
+        <h2 class="split">Why I’m worth the interview</h2>
+        <p>I came to software after eight years running retail teams at Dominion. That job taught me to stay calm under pressure, explain things clearly and watch how people really use things, and I bring all three to every project.</p>
+        <p>After finishing my Software Development diploma at Keyin College, I spent three and a half years there as a developer, owning projects from scoping to launch. I’m now looking for a junior to intermediate developer role on a team that builds practical products, remote anywhere in Canada or on-site in St. John’s. I can contribute from day one, and I want to keep growing alongside experienced engineers.</p>
+      </div>
+    </div>
+    <div class="trio" style="margin-top:2.5rem">
+      <div><h3>End-to-end ownership</h3><p>Scoping, design, build and launch, across the front end, back end and data.</p></div>
+      <div><h3>Clear communication</h3><p>I can explain technical work to non-technical people, and I listen to them.</p></div>
+      <div><h3>Practical AI</h3><p>I build AI features into real products and use AI tools to ship faster.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="contact">
+  <svg class="signal deco" viewBox="0 0 640 300" aria-hidden="true">
+    <circle class="star" cx="120" cy="40" r="2" fill="#FFD76A"/><circle class="star" cx="260" cy="80" r="1.6" fill="#fff"/><circle class="star" cx="420" cy="28" r="2" fill="#fff"/><circle class="star" cx="560" cy="60" r="1.6" fill="#FFD76A"/><circle class="star" cx="340" cy="140" r="1.4" fill="#fff"/><circle class="star" cx="610" cy="130" r="1.4" fill="#fff"/>
+    <path d="M0 300 C120 270 220 225 330 200 S520 168 640 176 V300Z" fill="#20404F"/>
+    <ellipse cx="440" cy="192" rx="46" ry="7" fill="#FFD76A" opacity=".14"/>
+    <g class="phonebox">
+      <rect x="418" y="104" width="44" height="84" rx="2" fill="#C8372D"/>
+      <path d="M415 106 Q440 88 465 106Z" fill="#A52A22"/>
+      <rect x="434" y="90" width="12" height="5" rx="1" fill="#A52A22"/>
+      <rect x="423" y="109" width="34" height="7" rx="1" fill="#F2E6C9"/>
+      <rect x="425" y="121" width="30" height="52" fill="#FFD76A" class="lh-glow"/>
+      <path d="M440 121 V173 M425 130 H455 M425 139 H455 M425 148 H455 M425 157 H455 M425 166 H455" stroke="#C8372D" stroke-width="2"/>
+      <rect x="414" y="186" width="52" height="5" fill="#8E2820"/>
+    </g>
+    <path d="M0 300 C160 284 300 262 420 258 S580 266 640 262 V300Z" fill="#1B3646"/>
+  </svg>
+  <div class="wrap">
+    <h2 class="split">Let’s talk.</h2>
+    <p>I’m available now for junior to intermediate developer roles, remote across Canada or in St. John’s, Newfoundland and Labrador. Email is the fastest way to reach me.</p>
+    <a class="mail" href="mailto:alextb44@outlook.com">alextb44@outlook.com</a>
+    <div class="links">
+      <a href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="https://www.linkedin.com/in/alex-bristow-a07b77210/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/alexb454" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <small>© 2026 Alex Bristow · Full-stack software developer · St. John’s, Newfoundland and Labrador, Canada</small>
+  </div>
+</footer>
+
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>
