@@ -1,0 +1,10 @@
+# Netlify deploys this folder as-is. No build step: it's plain HTML/CSS/JS.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
