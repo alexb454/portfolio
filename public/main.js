@@ -79,7 +79,16 @@ addEventListener("DOMContentLoaded",function(){
       });
     }
 
-    /* The page builds itself as you scroll (genie.js); these keep the moving touches */
+    /* Hero: parallax, about card rises in */
+    var hero=document.getElementById("hero");
+    document.querySelectorAll(".layer").forEach(function(l){
+      gsap.to(l,{y:function(){return hero.offsetHeight*parseFloat(l.dataset.speed)},ease:"none",
+        scrollTrigger:{trigger:hero,start:"top top",end:"bottom top",scrub:true}});
+    });
+    gsap.to("[data-copy]",{y:-80,opacity:0,ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"70% top",scrub:true}});
+    gsap.from(".me",{y:40,opacity:0,duration:1,ease:"power3.out",delay:.3});
+
+    /* Sections below the hero build themselves as you scroll (genie.js) */
     /* Stats count up, code drifts behind */
     document.querySelectorAll("[data-count]").forEach(function(el){
       var end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),o={v:0};

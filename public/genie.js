@@ -1,9 +1,7 @@
-/* Build as you scroll. Skipped when the visitor prefers reduced motion.
-   First load: the hero is shown as its own source code, and the first bit of
-   scrolling sweeps a build line down it to reveal the real hero.
-   After that, every section builds visually: each block is outlined with a
-   tag, then its content types or wipes in, then the outline fades and the
-   section's own background fills in. Scrolling back up un-builds it. */
+/* Build as you scroll. The hero loads normally; every section below it starts
+   as a blueprint and builds once as it scrolls into view: each block is outlined
+   with a tag, its content types or wipes in, then the outline fades and the
+   section's own background fills in. Skipped when the visitor prefers reduced motion. */
 (function(){
   function run(){
     try{
@@ -12,19 +10,6 @@
 
       var css=document.createElement("style");
       css.textContent=
-        /* Hero source code */
-        ".cg{position:absolute!important;inset:0!important;z-index:9!important;pointer-events:none;--p:0}"+
-        ".cg-src{position:absolute;inset:0;overflow:hidden;background:#0F1C26;clip-path:inset(calc(var(--p)*1%) 0 0 0);"+
-          "font:400 .78rem/1.6 ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#9DB0BC;padding:1.25rem 0;counter-reset:ln}"+
-        ".cg-code div{white-space:pre;overflow:hidden;text-overflow:ellipsis;padding-right:1rem}"+
-        ".cg-code div::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3.2rem;padding-right:1rem;text-align:right;color:#3B5066}"+
-        ".cg-src b{font-weight:400;color:#FFD76A}.cg-src u{text-decoration:none;color:#C9D6DF}.cg-src em{font-style:normal;color:#E8B130;opacity:.8}"+
-        ".cg-line{position:absolute;left:0;right:0;top:calc(var(--p)*1%);height:2px;background:#FFD76A;box-shadow:0 0 18px 3px rgba(255,215,106,.55)}"+
-        ".cg-line span{position:absolute;right:1rem;top:.45rem;font:600 .7rem/1 ui-monospace,Menlo,monospace;background:#FFD76A;color:#17303F;padding:.3rem .5rem;border-radius:4px}"+
-        ".cg-hint{position:absolute;left:50%;top:calc(100svh - 11rem);background:#17303F;padding:.5rem .8rem;border-radius:999px;transform:translateX(-50%);font:600 .8rem/1 ui-monospace,Menlo,monospace;color:#FFD76A;opacity:.85;animation:cgbob 1.6s ease-in-out infinite}"+
-        "@keyframes cgbob{50%{transform:translate(-50%,6px)}}"+
-        ".cg.done{display:none}.cg.started .cg-hint{display:none}"+
-        "@media (max-width:40rem){.cg-src{font-size:.66rem}.cg-code div::before{width:2.2rem;padding-right:.6rem}}"+
         /* Visual build */
         ".bp-paper,.bp-wires{position:absolute!important;inset:0!important;pointer-events:none}"+
         ".bp-paper{z-index:0!important;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:24px 24px}"+
@@ -52,29 +37,7 @@
         return trig;
       }
 
-      /* ---------- Hero: starts as code ---------- */
-      function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-      function hl(line){
-        return esc(line)
-          .replace(/"[^"]*"/g,function(m){return "<em>"+m+"</em>"})
-          .replace(/(\s)([\w:-]+)(?==)/g,"$1<u>$2</u>")
-          .replace(/(&lt;\/?)([\w-]+)/g,"$1<b>$2</b>");
-      }
-      var hero=document.getElementById("hero"),head=document.querySelector("header.top");
-      var lines=hero.outerHTML.replace(/="([^"]{60,})"/g,'="…"').split("\n")
-        .map(function(l){return l.replace(/\s+$/,"")}).filter(Boolean)
-        .map(function(l){return l.length>140?l.slice(0,140)+"…":l});
-      var cg=document.createElement("div");cg.className="cg";cg.setAttribute("aria-hidden","true");
-      cg.innerHTML='<div class="cg-src"><div class="cg-code">'+lines.map(function(l){return "<div>"+hl(l)+"</div>"}).join("")+
-        '</div></div><div class="cg-line"><span>building…</span></div><div class="cg-hint">scroll to build ↓</div>';
-      hero.querySelector(".scene").appendChild(cg);
-      var heroBuild=gsap.fromTo(cg,{"--p":0},{"--p":100,ease:"none",
-        onUpdate:function(){if(this.progress()>0)cg.classList.add("started")}});
-      // The pin stays (removing it would make the page jump), but the code layer is gone for good
-      oneWay(heroBuild,{trigger:hero,start:function(){return "top "+head.offsetHeight},end:"+=90%",pin:true,refreshPriority:1},
-        function(){cg.remove()},true);
-
-      /* ---------- Everything else: builds visually ---------- */
+      /* ---------- Every section below the hero builds visually ---------- */
       var BLOCKS="h2,.eyebrow,.lead,.subhead,.reel,.stat,.cap,.site,.step,.pcard,.askbar,.chips,"+
         ".tl-item>time,.tl-item>h3,.tl-item>.co,.tl-item>ul,.edu-h,.edu>div,.lighthouse,.signal,.sea,"+
         ".mail,.links,footer p,footer small";
@@ -134,8 +97,6 @@
       }
       ScrollTrigger.addEventListener("refresh",place);
 
-      // The hero pin adds scroll space, so main.js's triggers are re-measured after it
-      ScrollTrigger.sort();
       ScrollTrigger.refresh();
       addEventListener("load",function(){ScrollTrigger.refresh()});
     }catch(err){console.error(err)}
