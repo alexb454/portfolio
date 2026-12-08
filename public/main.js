@@ -67,12 +67,13 @@ addEventListener("DOMContentLoaded",function(){
       lenis.on("scroll",ScrollTrigger.update);
       gsap.ticker.add(function(t){lenis.raf(t*1000)});
       gsap.ticker.lagSmoothing(0);
-      var dlg=document.getElementById("dlg");
-      if(dlg)dlg.addEventListener("toggle",function(){if(dlg.open)lenis.stop();else lenis.start()});
+      document.querySelectorAll("dialog").forEach(function(d){
+        d.addEventListener("toggle",function(){if(d.open)lenis.stop();else lenis.start()});
+      });
       document.querySelectorAll('a[href^="#"]').forEach(function(a){
         a.addEventListener("click",function(e){
           var id=a.getAttribute("href"),t=id==="#top"?0:document.querySelector(id);
-          if(t===null)return;e.preventDefault();lenis.scrollTo(t,{offset:-64,duration:1.1});
+          if(t===null)return;e.preventDefault();lenis.scrollTo(t,{offset:-document.querySelector("header.top").offsetHeight,duration:1.1});
           if(t&&t.focus){t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}
         });
       });
@@ -80,14 +81,18 @@ addEventListener("DOMContentLoaded",function(){
 
     /* Hero: parallax, about card rises in */
     var hero=document.getElementById("hero");
+    var G=/[?&]genie\b/.test(location.search); /* genie.js test mode builds the page itself */
+    if(!G){
     document.querySelectorAll(".layer").forEach(function(l){
       gsap.to(l,{y:function(){return hero.offsetHeight*parseFloat(l.dataset.speed)},ease:"none",
         scrollTrigger:{trigger:hero,start:"top top",end:"bottom top",scrub:true}});
     });
     gsap.to("[data-copy]",{y:-80,opacity:0,ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"70% top",scrub:true}});
     gsap.from(".me",{y:40,opacity:0,duration:1,ease:"power3.out",delay:.3});
+    }
 
     /* Headings rise in word by word */
+    if(!G){
     document.querySelectorAll(".split").forEach(function(h){
       var words=h.textContent.trim().split(/\s+/);
       h.setAttribute("aria-label",h.textContent.trim());
@@ -103,9 +108,10 @@ addEventListener("DOMContentLoaded",function(){
     gsap.utils.toArray(".eyebrow,.lead").forEach(function(el){
       gsap.from(el,{y:24,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}});
     });
+    }
 
     /* Stats count up, code drifts behind */
-    gsap.from(".stat",{y:40,opacity:0,duration:.8,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".stats",start:"top 85%"}});
+    if(!G)gsap.from(".stat",{y:40,opacity:0,duration:.8,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".stats",start:"top 85%"}});
     document.querySelectorAll("[data-count]").forEach(function(el){
       var end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),o={v:0};
       gsap.to(o,{v:end,duration:1.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%"},
@@ -117,31 +123,72 @@ addEventListener("DOMContentLoaded",function(){
     });
 
     /* Cards and rows rise in */
+    if(!G){
     gsap.set(".reveal",{y:56,opacity:0});
     ScrollTrigger.batch(".reveal",{start:"top 92%",once:true,onEnter:function(b){
       gsap.to(b,{y:0,opacity:1,duration:.85,ease:"power3.out",stagger:.12,overwrite:true});
     }});
+    }
 
     gsap.fromTo(".bergs",{x:60},{x:-60,ease:"none",scrollTrigger:{trigger:"#projects",start:"top bottom",end:"bottom top",scrub:true}});
 
     /* AI section expands */
     gsap.fromTo(".frame",{clipPath:"inset(5% 4% 5% 4% round 24px)"},{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"none",
       scrollTrigger:{trigger:".expand",start:"top 85%",end:"top 5%",scrub:true}});
-    gsap.from(".frame .trio>div",{y:50,opacity:0,stagger:.15,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".frame .trio",start:"top 85%"}});
 
     /* Experience: timeline draws, lighthouse beam sweeps */
     gsap.fromTo(".tl .fill",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".tl",start:"top 70%",end:"bottom 75%",scrub:true}});
     gsap.utils.toArray(".tl-item").forEach(function(it){
       ScrollTrigger.create({trigger:it,start:"top 70%",onEnter:function(){it.classList.add("lit")},onLeaveBack:function(){it.classList.remove("lit")}});
-      gsap.from(it.children,{y:20,opacity:0,duration:.7,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:it,start:"top 82%"}});
+      if(!G)gsap.from(it.children,{y:20,opacity:0,duration:.7,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:it,start:"top 82%"}});
     });
     gsap.fromTo(".beam",{rotation:-24,svgOrigin:"120 102"},{rotation:20,svgOrigin:"120 102",ease:"none",
       scrollTrigger:{trigger:"#experience",start:"top bottom",end:"bottom top",scrub:true}});
 
     /* Footer */
+    if(!G){
     gsap.from(".signal",{y:80,opacity:0,duration:1.4,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 85%"}});
     gsap.from("footer p,footer .mail,footer .links a",{y:30,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 75%"}});
+    }
 
     addEventListener("load",function(){ScrollTrigger.refresh()});
   }catch(err){console.error(err)}
 });
+
+/* "My story" video: downloads just before it scrolls into view so it starts instantly,
+   plays with sound only when the visitor presses play (like YouTube),
+   and offers a contact pop-up when it ends. Works with or without the animation libraries. */
+(function(){
+  var v=document.getElementById("reel"),hire=document.getElementById("hire");
+  if(!v)return;
+  var reel=v.closest(".reel"),btn=document.getElementById("reelPlay"),loaded=false;
+
+  function load(){
+    if(loaded)return;loaded=true;
+    var c=navigator.connection||{},big=innerWidth*(window.devicePixelRatio||1)>=1400&&!c.saveData&&!/2g/.test(c.effectiveType||"");
+    v.poster=v.dataset.poster;
+    v.src=big?v.dataset.srcLg:v.dataset.srcSm;
+    v.preload="auto";v.load();
+  }
+  function play(){
+    load();reel.classList.add("playing");v.controls=true;v.muted=false;
+    var p=v.play();if(p&&p.catch)p.catch(function(){reel.classList.remove("playing");v.controls=false});
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es,o){if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:"1500px 0px"}).observe(v);
+  }else load();
+
+  btn.addEventListener("click",function(){play();v.focus()});
+
+  // When it finishes, invite the viewer to get in touch
+  v.addEventListener("ended",function(){
+    reel.classList.remove("playing");v.controls=false;
+    if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+    if(hire&&hire.showModal&&!hire.open)hire.showModal();
+  });
+  if(hire){
+    hire.querySelector("[data-close]").addEventListener("click",function(){hire.close()});
+    hire.addEventListener("click",function(e){if(e.target===hire)hire.close()});
+    document.getElementById("replay").addEventListener("click",function(){hire.close();v.currentTime=0;play()});
+  }
+})();

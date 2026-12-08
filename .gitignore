@@ -2,3 +2,6 @@
 .netlify/
 node_modules/
 .vscode/
+
+# Original source video (web copies live in public/video/)
+public/Atlabs - From Curiosity to Code - v1.mp4
