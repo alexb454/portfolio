@@ -190,8 +190,6 @@ nav .pill:hover{background:var(--gold)}
 .eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext)}
 .eyebrow::before{content:"";width:1.75rem;height:2px;background:currentColor}
 .lead{color:var(--muted);max-width:42rem;margin:0 0 2.25rem;font-size:1.12rem}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.split .w>span{display:inline-block}
 
 /* Faint code backgrounds */
 .codebg{position:absolute;inset:0;margin:0;overflow:hidden;font:500 .9rem/1.8 var(--mono);white-space:pre;color:rgba(255,255,255,.075);user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 55%);mask-image:linear-gradient(90deg,transparent 5%,#000 55%)}
@@ -471,19 +469,19 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
 
   <section class="band" id="cando"><div class="wrap">
     <p class="eyebrow">01 · What I do</p>
-    <h2 class="split">Problems I’ve already solved for an employer.</h2>
+    <h2>Problems I’ve already solved for an employer.</h2>
     <div class="caps">
-      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--yellow)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>AI tools &amp; automation</h3><p>AI features and internal tools that take manual work off staff and students.</p></div><ul><li>AI tools integrated into Keyin’s systems</li><li>Prototype to launch</li><li>Automation of repeat tasks</li></ul></div>
-      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--red)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Student platforms &amp; LMS</h3><p>The app students use to register, manage accounts and track micro-credentials.</p></div><ul><li>MyKeyin: accounts, registration, tracking</li><li>Online sign-up for micro-credential and international students</li><li>LMS enhancements</li></ul></div>
-      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--teal)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Integrations &amp; data</h3><p>Connecting systems that don’t talk to each other, and moving data between them safely.</p></div><ul><li>AWS → Salesforce document linking, 4–20 file batches</li><li>Talend ETL across 18 related Salesforce objects</li><li>REST APIs, Node.js, PostgreSQL</li></ul></div>
-      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--blue)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Performance &amp; technical audits</h3><p>Find what’s slow, broken or invisible to search, then fix it in priority order.</p></div><ul><li>Core Web Vitals, schema, redirects</li><li>GA4 and Meta Pixel verified, Clarity added</li><li>Audit → action plan → shipped fixes</li></ul></div>
+      <div class="cap"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--yellow)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>AI tools &amp; automation</h3><p>AI features and internal tools that take manual work off staff and students.</p></div><ul><li>AI tools integrated into Keyin’s systems</li><li>Prototype to launch</li><li>Automation of repeat tasks</li></ul></div>
+      <div class="cap"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--red)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Student platforms &amp; LMS</h3><p>The app students use to register, manage accounts and track micro-credentials.</p></div><ul><li>MyKeyin: accounts, registration, tracking</li><li>Online sign-up for micro-credential and international students</li><li>LMS enhancements</li></ul></div>
+      <div class="cap"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--teal)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Integrations &amp; data</h3><p>Connecting systems that don’t talk to each other, and moving data between them safely.</p></div><ul><li>AWS → Salesforce document linking, 4–20 file batches</li><li>Talend ETL across 18 related Salesforce objects</li><li>REST APIs, Node.js, PostgreSQL</li></ul></div>
+      <div class="cap"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--blue)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Performance &amp; technical audits</h3><p>Find what’s slow, broken or invisible to search, then fix it in priority order.</p></div><ul><li>Core Web Vitals, schema, redirects</li><li>GA4 and Meta Pixel verified, Clarity added</li><li>Audit → action plan → shipped fixes</li></ul></div>
     </div>
   </div></section>
 
   <section class="band white" id="work"><div class="wrap">
     <div class="head"><div>
       <p class="eyebrow">02 · Web work</p>
-      <h2 class="split">Six sites. Audited, fixed, measured.</h2>
+      <h2>Six sites. Audited, fixed, measured.</h2>
       <p class="lead">I audited all six Keyin sites, made the plan and led the fixes. They’re live, so have a look.</p>
     </div></div>
     <ul class="rail" id="rail">
@@ -496,10 +494,10 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     </ul>
     <h3 class="subhead">How the audit worked</h3>
     <ol class="process">
-      <li class="step reveal"><h3>Audit</h3><p>URLs, redirects, titles, schema and Core Web Vitals across all six sites.</p></li>
-      <li class="step reveal"><h3>Plan</h3><p>Findings turned into a ranked action plan.</p></li>
-      <li class="step reveal"><h3>Fix</h3><p>301s, canonicals, structured data, mobile fixes, tap-to-call.</p></li>
-      <li class="step reveal"><h3>Measure</h3><p>GA4 and Meta Pixel verified. Clarity and New Relic added.</p></li>
+      <li class="step"><h3>Audit</h3><p>URLs, redirects, titles, schema and Core Web Vitals across all six sites.</p></li>
+      <li class="step"><h3>Plan</h3><p>Findings turned into a ranked action plan.</p></li>
+      <li class="step"><h3>Fix</h3><p>301s, canonicals, structured data, mobile fixes, tap-to-call.</p></li>
+      <li class="step"><h3>Measure</h3><p>GA4 and Meta Pixel verified. Clarity and New Relic added.</p></li>
     </ol>
   </div></section>
 
@@ -521,7 +519,7 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     </svg>
     <div class="wrap">
       <p class="eyebrow">03 · Products</p>
-      <h2 class="split">Built, shipped and used.</h2>
+      <h2>Built, shipped and used.</h2>
       <p class="lead">From scoping to launch.</p>
       <div class="track">
         <article class="pcard c-yellow"><div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg></div><div class="bd"><span class="where">Keyin College</span><h3>AI tools and automation</h3><p>AI tools and automation for staff and students, built into the systems they already use.</p><ul class="tags"><li>AI integration</li><li>Prototyping</li><li>Automation</li></ul><button class="go" type="button" data-p="0">Preview<span class="sr">: AI tools and automation</span> →</button></div></article>
@@ -560,7 +558,7 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
 });</span></pre>
     <div class="inner"><div class="wrap">
       <p class="eyebrow">My story</p>
-      <h2 class="split">From curiosity to code.</h2>
+      <h2>From curiosity to code.</h2>
       <p class="lead">The short version of how I got into software, in under two minutes.</p>
       <figure class="reel">
         <video id="reel" playsinline preload="none" width="1920" height="1080"
@@ -573,7 +571,7 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
 
   <section class="band t2" id="experience"><div class="wrap">
     <p class="eyebrow">04 · Career</p>
-    <h2 class="split">Five years in software. Eight leading people.</h2>
+    <h2>Five years in software. Eight leading people.</h2>
     <ul class="chips" aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>Java</li><li>PostgreSQL</li><li>AWS</li><li>Salesforce</li><li>Talend ETL</li><li>Jest</li><li>Technical SEO</li><li>Core Web Vitals</li><li>Accessibility</li><li>Figma</li><li>AI integration</li><li>Claude</li><li>Cursor</li><li>GitHub Copilot</li></ul>
     <div class="exp-grid">
     <div class="tl"><ol>
@@ -661,7 +659,7 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     <path d="M0 300 C160 284 300 262 420 258 S580 266 640 262 V300Z" fill="#1B3646"/>
   </svg>
   <div class="wrap">
-    <h2 class="split">Need someone to own the build?</h2>
+    <h2>Need someone to own the build?</h2>
     <p>Available now. On-site in St. John’s or remote across Canada.</p>
     <a class="mail" href="mailto:alextb44@outlook.com">alextb44@outlook.com</a>
     <div class="links">

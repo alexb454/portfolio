@@ -1,11 +1,10 @@
-/* "Build as you scroll" test: only runs with ?genie in the URL.
+/* Build as you scroll. Skipped when the visitor prefers reduced motion.
    First load: the hero is shown as its own source code, and the first bit of
    scrolling sweeps a build line down it to reveal the real hero.
    After that, every section builds visually: each block is outlined with a
    tag, then its content types or wipes in, then the outline fades and the
    section's own background fills in. Scrolling back up un-builds it. */
 (function(){
-  if(!/[?&]genie\b/.test(location.search))return;
   function run(){
     try{
       if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;

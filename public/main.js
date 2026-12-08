@@ -79,39 +79,8 @@ addEventListener("DOMContentLoaded",function(){
       });
     }
 
-    /* Hero: parallax, about card rises in */
-    var hero=document.getElementById("hero");
-    var G=/[?&]genie\b/.test(location.search); /* genie.js test mode builds the page itself */
-    if(!G){
-    document.querySelectorAll(".layer").forEach(function(l){
-      gsap.to(l,{y:function(){return hero.offsetHeight*parseFloat(l.dataset.speed)},ease:"none",
-        scrollTrigger:{trigger:hero,start:"top top",end:"bottom top",scrub:true}});
-    });
-    gsap.to("[data-copy]",{y:-80,opacity:0,ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"70% top",scrub:true}});
-    gsap.from(".me",{y:40,opacity:0,duration:1,ease:"power3.out",delay:.3});
-    }
-
-    /* Headings rise in word by word */
-    if(!G){
-    document.querySelectorAll(".split").forEach(function(h){
-      var words=h.textContent.trim().split(/\s+/);
-      h.setAttribute("aria-label",h.textContent.trim());
-      h.textContent="";
-      words.forEach(function(w,i){
-        var o=document.createElement("span"),inner=document.createElement("span");
-        o.className="w";o.setAttribute("aria-hidden","true");inner.textContent=w;o.appendChild(inner);
-        h.appendChild(o);if(i<words.length-1)h.appendChild(document.createTextNode(" "));
-      });
-      gsap.from(h.querySelectorAll(".w>span"),{yPercent:115,rotate:4,duration:.9,ease:"power4.out",stagger:.07,
-        scrollTrigger:{trigger:h,start:"top 88%"}});
-    });
-    gsap.utils.toArray(".eyebrow,.lead").forEach(function(el){
-      gsap.from(el,{y:24,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 92%"}});
-    });
-    }
-
+    /* The page builds itself as you scroll (genie.js); these keep the moving touches */
     /* Stats count up, code drifts behind */
-    if(!G)gsap.from(".stat",{y:40,opacity:0,duration:.8,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".stats",start:"top 85%"}});
     document.querySelectorAll("[data-count]").forEach(function(el){
       var end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),o={v:0};
       gsap.to(o,{v:end,duration:1.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%"},
@@ -121,14 +90,6 @@ addEventListener("DOMContentLoaded",function(){
     gsap.utils.toArray(".codebg>span").forEach(function(c){
       gsap.fromTo(c,{y:60},{y:-60,ease:"none",scrollTrigger:{trigger:c.parentNode.parentNode,start:"top bottom",end:"bottom top",scrub:true}});
     });
-
-    /* Cards and rows rise in */
-    if(!G){
-    gsap.set(".reveal",{y:56,opacity:0});
-    ScrollTrigger.batch(".reveal",{start:"top 92%",once:true,onEnter:function(b){
-      gsap.to(b,{y:0,opacity:1,duration:.85,ease:"power3.out",stagger:.12,overwrite:true});
-    }});
-    }
 
     gsap.fromTo(".bergs",{x:60},{x:-60,ease:"none",scrollTrigger:{trigger:"#projects",start:"top bottom",end:"bottom top",scrub:true}});
 
@@ -140,16 +101,9 @@ addEventListener("DOMContentLoaded",function(){
     gsap.fromTo(".tl .fill",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".tl",start:"top 70%",end:"bottom 75%",scrub:true}});
     gsap.utils.toArray(".tl-item").forEach(function(it){
       ScrollTrigger.create({trigger:it,start:"top 70%",onEnter:function(){it.classList.add("lit")},onLeaveBack:function(){it.classList.remove("lit")}});
-      if(!G)gsap.from(it.children,{y:20,opacity:0,duration:.7,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:it,start:"top 82%"}});
     });
     gsap.fromTo(".beam",{rotation:-24,svgOrigin:"120 102"},{rotation:20,svgOrigin:"120 102",ease:"none",
       scrollTrigger:{trigger:"#experience",start:"top bottom",end:"bottom top",scrub:true}});
-
-    /* Footer */
-    if(!G){
-    gsap.from(".signal",{y:80,opacity:0,duration:1.4,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 85%"}});
-    gsap.from("footer p,footer .mail,footer .links a",{y:30,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 75%"}});
-    }
 
     addEventListener("load",function(){ScrollTrigger.refresh()});
   }catch(err){console.error(err)}
