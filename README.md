@@ -29,9 +29,9 @@ Netlify watches the `main` branch and redeploys alexbristow.ca automatically on 
 Everything in `public/` is the live site. Nothing outside it gets published.
 
 - `public/index.html` – the page: content and styles
-- `public/main.js` – scroll animations and the progress bar
+- `public/main.js` – scroll animations, project pop-ups and the progress bar
 - `public/vendor/` – animation libraries (GSAP, ScrollTrigger, Lenis), hosted locally
-- `public/fonts/` – Bricolage Grotesque and Instrument Sans, hosted locally
+- `public/fonts/` – Manrope, hosted locally
 - `public/alex-bristow.jpg` – headshot used in the About section and search results
 - `public/og.png` – preview image shown when the link is shared on LinkedIn, Slack, etc.
 - `public/Alex_Bristow_Resume.pdf` – linked from the site's Resume buttons

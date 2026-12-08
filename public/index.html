@@ -37,7 +37,7 @@
       "url": "https://alexbristow.ca/",
       "name": "Alex Bristow – Full-Stack Software Developer",
       "inLanguage": "en-CA",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-08",
       "mainEntity": { "@id": "https://alexbristow.ca/#alex" }
     },
     {
@@ -72,17 +72,15 @@
 }
 </script>
 
-<link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:100%;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-stretch:100%;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --bg:#F7F8F6;--surface:#FFFFFF;--tint1:#DCEEF0;--tint2:#FBEFCF;--ink:#17303F;--muted:#506473;--line:#D3DBDF;
-  --red:#C8372D;--redtext:#A8281F;--yellow:#E8B130;--goldtext:#8A6410;--teal:#1F7A8C;--blue:#3F66A0;--link:#1A6676;
+  --red:#C8372D;--redtext:#A8281F;--yellow:#E8B130;--goldtext:#8A6410;--teal:#1F7A8C;--blue:#3F66A0;--link:#8A6410;
   --navbg:rgba(247,248,246,.9);--deep:#17303F;--gold:#FFD76A;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --display:Manrope,"Helvetica Neue",Arial,sans-serif;
+  --body:Manrope,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --wrapw:60rem;
   --sky1:#BFDDE3;--sky2:#F7DDB4;--hill1:#9CCBD2;--hill2:#4C9AA8;--ground:#1F6F7E;
@@ -91,17 +89,17 @@
   color-scheme:light;interpolate-size:allow-keywords;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#7CCBDB;
+  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#F2C35A;
   --redtext:#FF8A7E;--goldtext:#F2C35A;--navbg:rgba(16,28,38,.9);--deep:#0B1620;
   --sky1:#0F2233;--sky2:#3A3F52;--hill1:#1E4A5A;--hill2:#17394A;--ground:#0E2A36;
   --sea1:#1E4A5A;--sea2:#17394A;--ice:#CFE3EA;--ice2:#9FC2CE;--heading:#FFD76A;--cloud:#3B5066;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#7CCBDB;
+  --bg:#101C26;--surface:#172A38;--tint1:#143640;--tint2:#2B2A1C;--ink:#EAF0F4;--muted:#A9BCCB;--line:#2C4558;--link:#F2C35A;
   --redtext:#FF8A7E;--goldtext:#F2C35A;--navbg:rgba(16,28,38,.9);--deep:#0B1620;
   --sky1:#0F2233;--sky2:#3A3F52;--hill1:#1E4A5A;--hill2:#17394A;--ground:#0E2A36;
   --sea1:#1E4A5A;--sea2:#17394A;--ice:#CFE3EA;--ice2:#9FC2CE;--heading:#FFD76A;--cloud:#3B5066;color-scheme:dark}
 
-html{scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px));overflow-x:clip}
 @media (min-width:110rem){html{font-size:112.5%}}
 @media (min-width:150rem){html{font-size:125%}}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -112,7 +110,8 @@ a{color:var(--link);text-underline-offset:3px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
 svg.deco,.deco{pointer-events:none}
 .wrap{max-width:var(--wrapw);margin:0 auto;padding:0 1.25rem;position:relative}
-h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;font-weight:600}
+h1,h2{font-weight:300}
 h1,h2,.subhead{color:var(--heading)}
 h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.02em;margin-bottom:.75rem}
 .skip{position:absolute;left:-999px;top:.5rem;z-index:20;background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:6px}
@@ -122,21 +121,21 @@ h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.02em;margin-bottom:.75rem
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:1.25rem;padding:.85rem 0;font-weight:500}
 nav a{color:var(--ink);text-decoration:none;position:relative;white-space:nowrap}
-nav a:not(.name):not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-.3rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav a:not(.name):not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-.3rem;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 nav a:not(.name):not(.pill):hover::after,nav a.on::after{transform:scaleX(1)}
 nav .name{margin-right:auto;font-family:var(--display);font-weight:700;font-size:1.15rem}
-nav .pill{background:var(--red);color:#fff;padding:.45rem .95rem;border-radius:999px;font-weight:600;transition:background .25s}
-nav .pill:hover{background:#9E2A22}
+nav .pill{background:var(--yellow);color:#17303F;padding:.45rem .95rem;border-radius:999px;font-weight:600;transition:background .25s}
+nav .pill:hover{background:#FFD76A}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal));transform:scaleX(0);transform-origin:left}
+.progress i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:left}
 
 /* Buttons */
 .cta{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.75rem 1.3rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:color-mix(in srgb,var(--surface) 55%,transparent);transition:background .25s,border-color .25s,color .25s,transform .25s}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:var(--ink);color:var(--bg)}
-.btn.primary:hover{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn:not(.primary):hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#17303F}
+.btn.primary:hover{background:#FFD76A;border-color:#FFD76A}
+.btn:not(.primary):hover{background:var(--yellow);border-color:var(--yellow);color:#17303F}
 
 /* Hero scene */
 .scene{--hw:min(max(56rem,100vw),130rem);--art:calc(var(--hw)*.2143 + 1rem);position:relative;overflow:hidden;display:flex;min-height:calc(100svh - 3.6rem);background:linear-gradient(var(--sky1),var(--sky2))}
@@ -158,32 +157,29 @@ nav .pill:hover{background:#9E2A22}
 .copy{position:relative;z-index:2;flex:1;display:flex;align-items:center;width:100%;padding-top:clamp(1.75rem,5vh,4rem);padding-bottom:calc(var(--art) + 1.25rem)}
 .copy>.wrap{width:100%}
 .hero-grid{display:grid;gap:3rem;width:100%;align-items:center}
-.copy h1{font-size:clamp(2.3rem,min(6vw,8.5vh),4.3rem);font-weight:700;letter-spacing:-.025em;max-width:15ch}
+.copy h1{font-size:clamp(2.5rem,min(6.4vw,9vh),4.8rem);font-weight:200;letter-spacing:-.03em;max-width:13ch}
+.copy h1 b{font-weight:700}
 .copy p.intro{max-width:36rem;font-size:clamp(1.05rem,2vw,1.2rem);margin:1.1rem 0 1.6rem}
 .badge{display:inline-flex;align-items:center;gap:.55rem;background:var(--surface);border:1px solid var(--line);padding:.4rem .9rem;border-radius:999px;font-size:.92rem;font-weight:600;margin:0 0 1.1rem}
 .badge i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:#2E9E5B;animation:ping 2.2s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(46,158,91,.55)}80%,100%{box-shadow:0 0 0 .6rem rgba(46,158,91,0)}}
 
-/* Code editor card */
-.codecard{display:none;margin:0;background:#0F1F2B;color:#D7E3EA;border-radius:14px;box-shadow:0 30px 60px -25px rgba(10,25,35,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden;transform:rotate(1.5deg);animation:float 7s ease-in-out infinite}
-.cc-bar{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem;background:#0A1720;font:500 .8rem var(--mono);color:#8FA6B5}
-.cc-bar i{width:.65rem;height:.65rem;border-radius:50%;background:#C8372D}.cc-bar i:nth-child(2){background:#E8B130}.cc-bar i:nth-child(3){background:#2E9E5B}
-.cc-bar span{margin-left:.6rem}
-.codecard pre{margin:0;padding:1.1rem 1.25rem 1.3rem;font:500 .9rem/1.75 var(--mono);white-space:pre;overflow:hidden}
-.codecard .l{display:block}
-.k{color:#FF8A7E}.s{color:#FFD76A}.p{color:#7CCBDB}.b{color:#9BE0B0}.c{color:#6F8899}
-.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.2em;background:#FFD76A;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@keyframes float{0%,100%{transform:rotate(1.5deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-10px)}}
-@media (min-width:75rem) and (min-height:50rem){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 23rem}
-  .codecard{display:block}
-}
+/* About-me card */
+.me{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.25rem .4rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 30px 60px -35px rgba(10,25,35,.45)}
+.who{display:flex;align-items:center;gap:.9rem;margin-bottom:.8rem}
+.who img{width:4.5rem;height:4.5rem;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--yellow)}
+.who strong{font:700 1.1rem var(--display)}
+.who small{display:block;color:var(--muted);font-size:.85rem}
+.bio{margin:0 0 .6rem;color:var(--muted);font-size:.95rem}
+.hits{list-style:none;margin:0;padding:0}
+.hits li{display:grid;grid-template-columns:.6rem minmax(0,1fr);gap:.8rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.hits li::before{content:"";width:.6rem;height:.6rem;margin-top:.5rem;border-radius:2px;background:var(--c)}
+@media (min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1fr) 22rem}}
 
 /* Sections */
 .band{padding:5.5rem 0;position:relative}
 .band.white{background:var(--surface)}.band.t1{background:var(--tint1)}.band.t2{background:var(--tint2)}
-.eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--redtext)}
+.eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldtext)}
 .eyebrow::before{content:"";width:1.75rem;height:2px;background:currentColor}
 .lead{color:var(--muted);max-width:42rem;margin:0 0 2.25rem;font-size:1.12rem}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
@@ -199,54 +195,87 @@ nav .pill:hover{background:#9E2A22}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.5rem;margin:0}
 .stat{display:flex;flex-direction:column;border-left:2px solid rgba(255,255,255,.18);padding-left:1rem}
 .stat dt{order:2;color:#C9D6DF;font-size:.98rem;line-height:1.4}
-.stat dd{margin:0 0 .35rem;font:700 clamp(2.6rem,6vw,4rem)/1 var(--display);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat dd{margin:0 0 .35rem;font:300 clamp(2.6rem,6vw,4rem)/1 var(--display);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
-/* Work */
+/* What I do */
+.caps{border-top:1px solid var(--line)}
+.cap{display:grid;grid-template-columns:3.5rem minmax(0,1.1fr) minmax(0,1fr);gap:1.75rem;padding:1.9rem 0;border-bottom:1px solid var(--line);align-items:start}
+.roof{width:3.5rem;height:3.5rem}
+.cap h3{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:400}
+.cap p{margin:.5rem 0 0;color:var(--muted)}
+.cap ul{margin:0;padding:0;list-style:none;font-size:.95rem}
+.cap li{padding:.4rem 0;border-bottom:1px dashed var(--line)}
+.cap li:last-child{border:0}
+@media (max-width:48rem){.cap{grid-template-columns:2.5rem minmax(0,1fr);gap:1rem}.cap ul{grid-column:2}.roof{width:2.5rem;height:2.5rem}}
+
+/* Web work */
 #work::before{content:"";position:absolute;right:0;top:0;width:min(34rem,55%);height:26rem;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at top right,#000 10%,transparent 70%);pointer-events:none}
-.sites{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.sites li{border-bottom:1px solid var(--line)}
-.sites a{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1.15rem .25rem;text-decoration:none;color:var(--ink);transition:background .25s ease,padding .3s ease}
-.sites a:hover{background:var(--bg);padding-left:1.1rem}
-.sites strong{font-family:var(--display);font-size:1.3rem}
-.sites span{color:var(--muted);grid-column:1}
-.sites em{grid-row:1;grid-column:2;font-style:normal;color:var(--link);font-weight:600;align-self:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.sites a:hover em{transform:translateX(-6px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem}
+.head .lead{margin-bottom:0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,19rem);gap:1.25rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:2.25rem 0 0;padding:.5rem .1rem 1rem;list-style:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.site{position:relative;scroll-snap-align:start;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:16px;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.site:hover,.site:focus-within{transform:translateY(-4px);border-color:var(--yellow)}
+.site .bd{display:flex;flex-direction:column;padding:1.3rem 1.3rem 1.4rem;width:100%}
+.dom{font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-bottom:.6rem}
+.site h3{font-size:1.15rem}
+.site p{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
+.site .go{margin-top:auto;padding-top:.9rem}
+.go{display:inline-block;align-self:flex-start;text-align:left;margin-top:.9rem;padding:0;border:0;background:none;font:inherit;font-weight:600;color:var(--link);cursor:pointer}
+.go::after{content:"";position:absolute;inset:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.process{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2rem;margin:1.5rem 0 0;padding:0;list-style:none}
+@media (min-width:40rem){.process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.process{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step{position:relative;padding:1.4rem 1.5rem 0 0;border-top:2px solid var(--line)}
+.step::before{content:"";position:absolute;top:-.45rem;left:0;width:.75rem;height:.75rem;border-radius:50%;background:var(--yellow)}
+.step h3{font-size:1.2rem}
+.step p{margin:.4rem 0 0;color:var(--muted);font-size:.95rem}
 .subhead{font-size:clamp(1.5rem,3vw,2rem);margin:4rem 0 .5rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1rem}
-.card{--c:var(--teal);background:var(--bg);border-radius:14px;padding:1.4rem 1.4rem 1.5rem;border-top:4px solid var(--c);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(23,48,63,.45)}
-.card .n,.pcard .where{color:var(--ct,var(--c))}
-.card .n{font:700 .9rem var(--display)}
-.card h3{font-size:1.2rem;margin:.35rem 0 .5rem}
-.card p{margin:0;color:var(--muted)}
+.pcard .where{color:var(--ct,var(--c))}
 .c-red{--c:var(--red);--ct:var(--redtext)}.c-yellow{--c:#B58415;--ct:var(--goldtext)}.c-teal{--c:var(--teal)}.c-blue{--c:var(--blue)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.card,.pcard){--ct:color-mix(in srgb,var(--c) 45%,#fff)}}
-:root[data-theme="dark"] :is(.card,.pcard){--ct:color-mix(in srgb,var(--c) 45%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pcard{--ct:color-mix(in srgb,var(--c) 45%,#fff)}}
+:root[data-theme="dark"] .pcard{--ct:color-mix(in srgb,var(--c) 45%,#fff)}
 
 /* Projects */
 .projects{position:relative;background:var(--tint1);padding:5.5rem 0 11rem;overflow:hidden}
 .projects>*{position:relative;z-index:1}
 .projects>.sea{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(9rem,24vw,17rem);z-index:0}
-.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.25rem;max-width:var(--wrapw);margin:0 auto;padding:0 1.25rem}
-.pcard{--c:var(--teal);position:relative;overflow:hidden;background:var(--surface);border-radius:18px;padding:1.75rem;display:flex;flex-direction:column;gap:.7rem;min-height:21rem;box-shadow:0 18px 40px -30px rgba(23,48,63,.5)}
-.pcard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
-.pcard .num{position:absolute;right:1.1rem;top:.2rem;font:700 6.5rem/1 var(--display);color:var(--c);opacity:.14}
-.pcard .where{font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.pcard h3{font-size:1.55rem;max-width:14ch}
-.pcard p{margin:0;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding:0;list-style:none}
+.track{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+@media (max-width:39.99rem){.track{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:.5rem .1rem 1rem;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.track .pcard{scroll-snap-align:start}}
+@media (min-width:40rem){.track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:70rem){.track{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pcard{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;box-shadow:0 18px 40px -30px rgba(23,48,63,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.pcard:hover,.pcard:focus-within{transform:translateY(-6px);border-color:var(--yellow)}
+.art{height:9rem;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.art svg{width:55%;height:70%}
+.pcard .bd{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.pcard .where{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pcard h3{font-size:1.3rem}
+.pcard p{margin:0;color:var(--muted);font-size:.95rem}
+.pcard .go{margin-top:auto;padding-top:.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 0;padding:0;list-style:none}
 .tags li{font-size:.8rem;font-weight:500;padding:.2rem .65rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.pcard.ask{background:var(--deep);color:#EAF0F4;justify-content:center}
-.pcard.ask h3{color:var(--gold)}
-.pcard.ask::after{background:var(--gold)}
-.pcard.ask p{color:#C9D6DF}
-.pcard.ask .btn{border-color:var(--gold);background:var(--gold);color:#17303F;align-self:flex-start;margin-top:.5rem}
-.pcard.ask .btn:hover{background:#fff;border-color:#fff}
-.hs{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0 clamp(8rem,17vw,13rem)}
-.hs .track{display:flex;width:max-content;max-width:none;margin:0;gap:1.5rem;padding:0 max(1.25rem,calc((100vw - var(--wrapw))/2 + 1.25rem))}
-.hs .pcard{width:min(25rem,36vw);flex:none}
-.hint{display:none;margin:1.5rem 0 0;color:var(--muted);font-size:.95rem}
-.hs .hint{display:block}
+.askbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding:1.1rem 1.4rem;background:var(--deep);color:#EAF0F4;border-radius:14px}
+.askbar p{margin:0}
+.askbar .btn{background:var(--gold);border-color:var(--gold);color:#17303F}
+
+/* Preview pop-up */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:0;width:min(60rem,calc(100% - 2rem));max-height:calc(100% - 3rem)}
+dialog::backdrop{background:rgba(11,22,32,.6);backdrop-filter:blur(6px)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dlg .art{height:auto;min-height:20rem}
+dialog.narrow{width:min(36rem,calc(100% - 2rem))}
+.dlg.solo{grid-template-columns:minmax(0,1fr)}
+.dlg .art svg{width:55%}
+.dlg .bd{padding:2rem;display:grid;gap:.85rem;align-content:start}
+.dlg small{color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.dlg h3{font-size:1.9rem;font-weight:300;padding-right:2.5rem}
+.dlg p{margin:0;color:var(--muted)}
+.dlg ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.dlg ul b{color:var(--ink);font-weight:600}
+.dlg .tagline{font-size:.9rem;color:var(--muted)}
+.x{position:absolute;top:.9rem;right:.9rem;z-index:1;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.1rem}
+@media (max-width:45rem){.dlg{grid-template-columns:minmax(0,1fr)}.dlg .art{min-height:12rem}}
 
 /* AI frame */
 .expand{position:relative;height:100svh;min-height:38rem;background:var(--bg)}
@@ -257,31 +286,13 @@ nav .pill:hover{background:#9E2A22}
 .frame .eyebrow{color:var(--gold)}
 .frame h2{color:#FFE7A6}
 .frame .lead{color:#DCEEF0}
-.trio{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.trio{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:40rem){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .trio h3{font-size:1.2rem;margin-bottom:.4rem}.trio p{margin:0;color:var(--muted)}
 .trio>div{border-top:4px solid var(--red);padding-top:.85rem}.trio>div:nth-child(2){border-color:var(--yellow)}.trio>div:nth-child(3){border-color:var(--teal)}
 .frame .trio p{color:#DCEEF0}.frame .trio h3{color:#fff}.frame .trio>div:nth-child(3){border-color:#7CCBDB}
 
-/* Marquee */
-.marquee{overflow:hidden;background:var(--yellow);color:#17303F;border-block:2px solid #17303F;padding:1.25rem 0}
-.mq-track{display:flex;width:max-content}
-.mq-track span{font:700 clamp(1.6rem,4vw,2.6rem)/1 var(--display);padding-right:2.25rem;white-space:nowrap}
-.mq-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #17303F}
-
-/* Skills (dropdowns) */
-.acc{display:grid;gap:.75rem;align-items:start}
-@media (min-width:48rem){.acc{grid-template-columns:1fr 1fr}}
-.skill{background:var(--bg);border:1px solid var(--line);border-radius:12px;transition:border-color .25s,box-shadow .25s}
-.skill:hover{border-color:var(--teal)}
-.skill[open]{box-shadow:0 16px 34px -26px rgba(23,48,63,.5);border-color:var(--teal)}
-.skill summary{list-style:none;cursor:pointer;padding:1rem 3.2rem 1rem 1.15rem;position:relative;display:block}
-.skill summary::-webkit-details-marker{display:none}
-.skill summary::after{content:"";position:absolute;right:1.15rem;top:50%;width:.7rem;height:.7rem;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
-.skill[open] summary::after{transform:translateY(-20%) rotate(-135deg)}
-.skill summary b{display:block;font:700 1.15rem/1.2 var(--display)}
-.skill::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
-.skill[open]::details-content{block-size:auto}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0 1.15rem 1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:.5rem 0 2.75rem;padding:0;max-width:48rem}
 .chips li{padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.93rem}
 
 /* Experience + lighthouse */
@@ -296,9 +307,9 @@ nav .pill:hover{background:#9E2A22}
 .tl{position:relative;padding-left:2.4rem}
 .tl ol{list-style:none;margin:0;padding:0}
 .tl::before,.tl .fill{content:"";position:absolute;left:.5rem;top:.5rem;bottom:2.5rem;width:3px;border-radius:3px;background:var(--line)}
-.tl .fill{background:var(--red);transform-origin:top}
+.tl .fill{background:var(--yellow);transform-origin:top}
 .tl-item{position:relative;padding-bottom:2.75rem}
-.tl-item::before{content:"";position:absolute;left:-2.35rem;top:.3rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--red);border:3px solid var(--tint2);transition:background .4s,transform .4s}
+.tl-item::before{content:"";position:absolute;left:-2.35rem;top:.3rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--yellow);border:3px solid var(--tint2);transition:background .4s,transform .4s}
 .anim .tl-item:not(.lit)::before{background:var(--line)}
 .tl-item.lit::before{transform:scale(1.15)}
 .tl-item time{font-size:.92rem;color:var(--muted);font-weight:600}
@@ -312,15 +323,10 @@ nav .pill:hover{background:#9E2A22}
 .edu b{display:block;font-family:var(--display)}.edu span{color:var(--muted);font-size:.95rem}
 .edu-h{font-size:1.6rem;margin:1rem 0 0}
 
-/* About */
-.about{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
-.about img{width:11rem;height:11rem;border-radius:50%;object-fit:cover;border:4px solid var(--yellow);box-shadow:0 0 0 8px var(--tint1)}
-.about .text p{max-width:40rem;margin:0 0 1rem;font-size:1.1rem}
-
 /* Footer */
 footer{position:relative;overflow:hidden;background:var(--deep);color:#EAF0F4;padding:6rem 0 3rem}
 footer .wrap{z-index:1}
-footer h2{color:var(--gold);font-size:clamp(3rem,10vw,6.5rem);letter-spacing:-.03em;margin-bottom:1rem}
+footer h2{color:var(--gold);font-weight:200;font-size:clamp(2.5rem,7vw,5rem);max-width:14ch;letter-spacing:-.03em;margin-bottom:1rem}
 footer p{max-width:36rem;color:#C9D6DF;font-size:1.15rem;margin:0 0 2rem}
 footer a{color:var(--gold)}
 footer .mail{display:inline-block;font:700 clamp(1.3rem,3.6vw,2.2rem)/1.2 var(--display);text-decoration:none;border-bottom:3px solid var(--gold);padding-bottom:.2rem;transition:color .25s,border-color .25s;overflow-wrap:anywhere}
@@ -333,8 +339,23 @@ footer small{color:#A9BCCB}
 
 /* Responsive */
 @media (max-width:64rem){.scene{min-height:0}.stats-band .codebg{display:none}.frame .codebg>span{padding-left:40%}}
-@media (max-width:52rem){nav a.resume,nav a[href="#about"]{display:none}}
+@media (max-width:56rem){nav a.resume{display:none}}
 @media (max-width:40rem){
+  /* Phones: long sections become side-swipe rows */
+  .caps,.chips{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .caps{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:1rem;border-top:0;padding:.25rem .1rem 1rem}
+  .cap{display:flex;flex-direction:column;gap:.75rem;border:1px solid var(--line);border-radius:16px;padding:1.25rem;background:var(--surface);scroll-snap-align:start}
+  .cap ul{border-top:1px solid var(--line);padding-top:.25rem}
+  .chips{flex-wrap:nowrap;padding-bottom:.6rem}
+  .chips li{flex:none}
+  .hits{display:none}
+  .bio{margin-bottom:0}
+  .me{padding-bottom:1.25rem}
+  .hide-sm{display:none}
+  .art{height:5.5rem}
+  .art svg{height:65%}
+  .pcard .bd{padding:1.1rem 1.1rem 1.2rem}
+  footer{padding-bottom:11rem}
   .wrap,.track{padding-left:1rem;padding-right:1rem}
   nav{gap:.6rem;font-size:.84rem;padding:.7rem 0}
   nav .name{font-size:1rem}
@@ -347,11 +368,6 @@ footer small{color:#A9BCCB}
   .expand{height:auto;min-height:100svh}
   .frame{position:relative;padding:3.5rem 0;min-height:100svh}
   .codebg>span,.frame .codebg>span{padding-left:30%}
-  .sites a{grid-template-columns:1fr}
-  .sites em{grid-row:auto;grid-column:1}
-  .about{grid-template-columns:1fr;gap:1.5rem}
-  .about img{width:8rem;height:8rem}
-  .pcard{min-height:0}
   .signal{width:130%;right:-30%;opacity:.7}
   .frame .codebg{opacity:.45}
   .layer.sun{align-items:flex-end}
@@ -360,18 +376,18 @@ footer small{color:#A9BCCB}
 @media (min-width:40.01rem) and (max-width:64rem){.expand{min-height:34rem}.stats{grid-template-columns:1fr 1fr}}
 @media (min-width:90rem){:root{--wrapw:68rem}}
 @media (prefers-reduced-motion:reduce){
-  .row .h,.badge i,.cloud,.codecard,.caret,.lh-glow,.star{animation:none}
+  .row .h,.badge i,.cloud,.lh-glow,.star{animation:none}
   .cloud{display:none}
   *{transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#cando">Skip to content</a>
 <header class="top"><div class="wrap">
   <nav aria-label="Main">
     <a class="name" href="#top">Alex Bristow</a>
-    <a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a class="resume" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="mailto:alextb44@outlook.com">Email me</a>
+    <a href="#cando">What I do</a><a href="#work">Web work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="resume" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="pill" href="mailto:alextb44@outlook.com">Email me</a>
   </nav>
 </div><div class="progress" aria-hidden="true"><i></i></div></header>
 
@@ -395,15 +411,21 @@ footer small{color:#A9BCCB}
     <div class="ground deco" aria-hidden="true"></div>
     <div class="copy" data-copy><div class="wrap"><div class="hero-grid">
       <div>
-        <p class="badge"><i aria-hidden="true"></i>Open to junior–intermediate roles across Canada</p>
-        <h1>I build web apps and AI tools people actually use.</h1>
-        <p class="intro">I’m Alex Bristow, a full-stack developer in St. John’s, NL, with five years in tech. I’ve shipped student platforms, AI tools and six overhauled websites, each from first sketch to launch.</p>
-        <div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn" href="mailto:alextb44@outlook.com">Email me</a></div>
+        <p class="badge"><i aria-hidden="true"></i>Available now · St. John’s, NL or remote</p>
+        <h1>I build the software <b>behind</b> the website.</h1>
+        <p class="intro">Full-stack developer in St. John’s, NL. AI tools, student platforms and the integrations that connect them.</p>
+        <div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn" href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn hide-sm" href="mailto:alextb44@outlook.com">Email me</a></div>
       </div>
-      <figure class="codecard" aria-hidden="true">
-        <div class="cc-bar"><i></i><i></i><i></i><span>alex.ts</span></div>
-<pre><code><span class="l"><span class="k">const</span> alex = {</span><span class="l">  role: <span class="s">"Full-stack developer"</span>,</span><span class="l">  level: <span class="s">"Junior → Intermediate"</span>,</span><span class="l">  based: <span class="s">"St. John’s, NL"</span>,</span><span class="l">  openTo: [<span class="s">"On-site · St. John’s"</span>, <span class="s">"Remote"</span>],</span><span class="l">  stack: [<span class="p">React</span>, <span class="p">TypeScript</span>, <span class="p">Node</span>],</span><span class="l">  available: <span class="b">true</span>,</span><span class="l">};</span><span class="l"><span class="c">// let’s talk</span> <span class="caret"></span></span></code></pre>
-      </figure>
+      <aside class="me" aria-label="About Alex">
+        <div class="who"><img src="alex-bristow.jpg" width="72" height="72" alt="Alex Bristow"><div><strong>Alex Bristow</strong><small>Full-stack developer · St. John’s, NL</small></div></div>
+        <p class="bio">Eight years leading retail teams before code, so I build for how people really work.</p>
+        <ul class="hits">
+          <li style="--c:var(--yellow)">Built AI tools for staff and students</li>
+          <li style="--c:var(--red)">Shipped features in the MyKeyin student app</li>
+          <li style="--c:var(--teal)">Online registration and LMS workflows</li>
+          <li style="--c:var(--blue)">AWS → Salesforce integration, ETL across 18 objects</li>
+        </ul>
+      </aside>
     </div></div></div>
   </div></div>
 
@@ -422,36 +444,46 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
 });</span></pre>
     <div class="wrap">
       <dl class="stats">
-        <div class="stat"><dt>years in tech, from AWS Academy to production code</dt><dd><span data-count="5">5</span></dd></div>
-        <div class="stat"><dt>years shipping software at Keyin College</dt><dd><span data-count="3.5" data-dec="1">3.5</span></dd></div>
+        <div class="stat"><dt>years building software</dt><dd><span data-count="5">5</span></dd></div>
+        <div class="stat"><dt>years shipping at Keyin College</dt><dd><span data-count="3.5" data-dec="1">3.5</span></dd></div>
         <div class="stat"><dt>live websites audited and overhauled</dt><dd><span data-count="6">6</span></dd></div>
-        <div class="stat"><dt>years leading retail teams before code</dt><dd><span data-count="8">8</span></dd></div>
+        <div class="stat"><dt>years leading retail teams first</dt><dd><span data-count="8">8</span></dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="band white" id="work"><div class="wrap">
-    <p class="eyebrow">01 · Web work</p>
-    <h2 class="split">Six live websites, audited and overhauled</h2>
-    <p class="lead">Keyin College runs a family of sites for its programs, campuses and international students. I audited all six, turned the findings into an action plan, then led the technical overhaul: structure, search visibility, performance and tracking. They’re live, so have a look.</p>
-    <ul class="sites">
-      <li><a href="https://keyin.com/college" target="_blank" rel="noopener"><strong>Keyin College</strong><em>Visit site ↗</em><span>The main college site for programs, admissions and student services, and the hub of the overhaul.</span></a></li>
-      <li><a href="https://keyininternational.com/" target="_blank" rel="noopener"><strong>Keyin International</strong><em>Visit site ↗</em><span>Recruits international students to study in Newfoundland and Labrador.</span></a></li>
-      <li><a href="https://hsw.keyin.com/" target="_blank" rel="noopener"><strong>Keyin HSW</strong><em>Visit site ↗</em><span>A program site built to turn visitors into applicants.</span></a></li>
-      <li><a href="https://edanl.keyin.com/" target="_blank" rel="noopener"><strong>Keyin EDANL</strong><em>Visit site ↗</em><span>A program site with clear, direct paths to apply.</span></a></li>
-      <li><a href="https://nlda-doa.keyin.com/" target="_blank" rel="noopener"><strong>NLDA × Keyin: Dental Office Administration</strong><em>Visit site ↗</em><span>Landing page for a free dental workforce micro-credential, built with the NL Dental Association.</span></a></li>
-      <li><a href="https://nlda-ortho.keyin.com/" target="_blank" rel="noopener"><strong>NLDA × Keyin: Orthodontic</strong><em>Visit site ↗</em><span>Landing page for an orthodontic micro-credential, built with the NL Dental Association.</span></a></li>
-    </ul>
-
-    <h3 class="subhead">What I delivered</h3>
-    <p class="lead">The audit became an action plan, and the action plan became shipped work.</p>
-    <div class="cards">
-      <article class="card c-red reveal"><span class="n">01</span><h3>Structure and crawlability</h3><p>Semantic HTML, a cleaner site hierarchy and URL structure, 301 redirects for mixed-case URLs, canonical tags, an XML sitemap, robots.txt and corrected heading order.</p></article>
-      <article class="card c-yellow reveal"><span class="n">02</span><h3>Structured data and search</h3><p>Schema for the organization, courses, programs, campuses, FAQs and breadcrumbs. Rewritten titles and meta descriptions, a keyword review, and Google Search Console and Bing Webmaster Tools set up.</p></article>
-      <article class="card c-teal reveal"><span class="n">03</span><h3>Performance</h3><p>A Core Web Vitals project across the sites, responsive fixes such as the homepage banner overflow, and less reliance on hover so pages work properly on touch screens.</p></article>
-      <article class="card c-blue reveal"><span class="n">04</span><h3>Tracking and monitoring</h3><p>Verified GA4 and Meta Pixel data, removed an outdated analytics tag, and added Microsoft Clarity heatmaps and New Relic error monitoring.</p></article>
-      <article class="card c-red reveal"><span class="n">05</span><h3>Conversion and lead attribution</h3><p>Stronger inquiry-focused calls to action, tap-to-call phone numbers, and campus and program URLs so every lead can be traced back to its campus.</p></article>
+  <section class="band" id="cando"><div class="wrap">
+    <p class="eyebrow">01 · What I do</p>
+    <h2 class="split">Problems I’ve already solved for an employer.</h2>
+    <div class="caps">
+      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--yellow)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>AI tools &amp; automation</h3><p>AI features and internal tools that take manual work off staff and students.</p></div><ul><li>AI tools integrated into Keyin’s systems</li><li>Prototype to launch</li><li>Automation of repeat tasks</li></ul></div>
+      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--red)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Student platforms &amp; LMS</h3><p>The app students use to register, manage accounts and track micro-credentials.</p></div><ul><li>MyKeyin: accounts, registration, tracking</li><li>Online sign-up for micro-credential and international students</li><li>LMS enhancements</li></ul></div>
+      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--teal)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Integrations &amp; data</h3><p>Connecting systems that don’t talk to each other, and moving data between them safely.</p></div><ul><li>AWS → Salesforce document linking, 4–20 file batches</li><li>Talend ETL across 18 related Salesforce objects</li><li>REST APIs, Node.js, PostgreSQL</li></ul></div>
+      <div class="cap reveal"><svg class="roof" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 26 28 8l22 18v24H6z" fill="var(--blue)"/><rect x="22" y="34" width="12" height="16" fill="var(--bg)"/></svg><div><h3>Performance &amp; technical audits</h3><p>Find what’s slow, broken or invisible to search, then fix it in priority order.</p></div><ul><li>Core Web Vitals, schema, redirects</li><li>GA4 and Meta Pixel verified, Clarity added</li><li>Audit → action plan → shipped fixes</li></ul></div>
     </div>
+  </div></section>
+
+  <section class="band white" id="work"><div class="wrap">
+    <div class="head"><div>
+      <p class="eyebrow">02 · Web work</p>
+      <h2 class="split">Six sites. Audited, fixed, measured.</h2>
+      <p class="lead">I audited all six Keyin sites, made the plan and led the fixes. They’re live, so have a look.</p>
+    </div></div>
+    <ul class="rail" id="rail">
+      <li class="site"><div class="bd"><span class="dom">keyin.com/college</span><h3>Keyin College</h3><p>Main college site, and the hub of the overhaul.</p><button class="go" type="button" data-s="0">Preview<span class="sr">: Keyin College</span> →</button></div></li>
+      <li class="site"><div class="bd"><span class="dom">keyininternational.com</span><h3>Keyin International</h3><p>Recruits international students to study in NL.</p><button class="go" type="button" data-s="1">Preview<span class="sr">: Keyin International</span> →</button></div></li>
+      <li class="site"><div class="bd"><span class="dom">hsw.keyin.com</span><h3>Keyin HSW</h3><p>Program site built to turn visitors into applicants.</p><button class="go" type="button" data-s="2">Preview<span class="sr">: Keyin HSW</span> →</button></div></li>
+      <li class="site"><div class="bd"><span class="dom">edanl.keyin.com</span><h3>Keyin EDANL</h3><p>Program site with direct paths to apply.</p><button class="go" type="button" data-s="3">Preview<span class="sr">: Keyin EDANL</span> →</button></div></li>
+      <li class="site"><div class="bd"><span class="dom">nlda-doa.keyin.com</span><h3>NLDA × Keyin: Dental Office Administration</h3><p>Free dental workforce micro-credential, with the NL Dental Association.</p><button class="go" type="button" data-s="4">Preview<span class="sr">: NLDA × Keyin: Dental Office Administration</span> →</button></div></li>
+      <li class="site"><div class="bd"><span class="dom">nlda-ortho.keyin.com</span><h3>NLDA × Keyin: Orthodontic</h3><p>Orthodontic micro-credential, with the NL Dental Association.</p><button class="go" type="button" data-s="5">Preview<span class="sr">: NLDA × Keyin: Orthodontic</span> →</button></div></li>
+    </ul>
+    <h3 class="subhead">How the audit worked</h3>
+    <ol class="process">
+      <li class="step reveal"><h3>Audit</h3><p>URLs, redirects, titles, schema and Core Web Vitals across all six sites.</p></li>
+      <li class="step reveal"><h3>Plan</h3><p>Findings turned into a ranked action plan.</p></li>
+      <li class="step reveal"><h3>Fix</h3><p>301s, canonicals, structured data, mobile fixes, tap-to-call.</p></li>
+      <li class="step reveal"><h3>Measure</h3><p>GA4 and Meta Pixel verified. Clarity and New Relic added.</p></li>
+    </ol>
   </div></section>
 
   <section class="projects" id="projects">
@@ -471,19 +503,17 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
       <path d="M0 214 C300 192 520 236 820 212 S1260 198 1440 218 V300 H0Z" fill="var(--sea2)" opacity=".92"/>
     </svg>
     <div class="wrap">
-      <p class="eyebrow">02 · Products</p>
-      <h2 class="split">Key projects</h2>
-      <p class="lead">Software I helped design, build and ship, from scoping to launch.</p>
+      <p class="eyebrow">03 · Products</p>
+      <h2 class="split">Built, shipped and used.</h2>
+      <p class="lead">From scoping to launch.</p>
+      <div class="track">
+        <article class="pcard c-yellow"><div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg></div><div class="bd"><span class="where">Keyin College</span><h3>AI tools and automation</h3><p>AI tools and automation for staff and students, built into the systems they already use.</p><ul class="tags"><li>AI integration</li><li>Prototyping</li><li>Automation</li></ul><button class="go" type="button" data-p="0">Preview<span class="sr">: AI tools and automation</span> →</button></div></article>
+        <article class="pcard c-red"><div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg></div><div class="bd"><span class="where">Keyin College</span><h3>MyKeyin student app</h3><p>Registration, accounts and micro-credential tracking. Front end, back end, APIs and database.</p><ul class="tags"><li>Full-stack</li><li>APIs</li><li>Databases</li></ul><button class="go" type="button" data-p="1">Preview<span class="sr">: MyKeyin student app</span> →</button></div></article>
+        <article class="pcard c-teal"><div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg></div><div class="bd"><span class="where">Keyin Workforce</span><h3>Digital registration</h3><p>Online sign-up for micro-credential and international students, plus LMS work.</p><ul class="tags"><li>Workflows</li><li>Forms</li><li>LMS</li></ul><button class="go" type="button" data-p="2">Preview<span class="sr">: Digital registration</span> →</button></div></article>
+        <article class="pcard c-blue"><div class="art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg></div><div class="bd"><span class="where">ClearRisk</span><h3>AWS-to-Salesforce document linking</h3><p>Linked AWS documents to Salesforce records, with 4–20 file batch upload. Automated Talend ETL across 18 objects.</p><ul class="tags"><li>AWS</li><li>Salesforce</li><li>Talend ETL</li></ul><button class="go" type="button" data-p="3">Preview<span class="sr">: AWS-to-Salesforce document linking</span> →</button></div></article>
+      </div>
+      <div class="askbar"><p>The code belongs to my employers, but I’m happy to walk through any of it.</p><a class="btn" href="mailto:alextb44@outlook.com">Email me</a></div>
     </div>
-    <div class="track">
-      <article class="pcard c-red"><span class="num" aria-hidden="true">1</span><span class="where">Keyin College</span><h3>MyKeyin student app</h3><p>The app students use for registration, their accounts and tracking micro-credentials. I built features across the front end, back end, APIs and database.</p><ul class="tags"><li>Full-stack</li><li>APIs</li><li>Databases</li></ul></article>
-      <article class="pcard c-yellow"><span class="num" aria-hidden="true">2</span><span class="where">Keyin Workforce</span><h3>Digital registration</h3><p>Online sign-up workflows for micro-credential and international students, plus enhancements to the college’s learning management system.</p><ul class="tags"><li>Workflows</li><li>Forms</li><li>LMS</li></ul></article>
-      <article class="pcard c-teal"><span class="num" aria-hidden="true">3</span><span class="where">Keyin College</span><h3>AI tools and automation</h3><p>AI-powered tools, prototypes and automation built for real staff and students, then integrated into the systems they already use.</p><ul class="tags"><li>AI integration</li><li>Prototyping</li><li>Automation</li></ul></article>
-      <article class="pcard c-blue"><span class="num" aria-hidden="true">4</span><span class="where">Keyin College</span><h3>Six-site audit and overhaul</h3><p>Reworked site structure, URLs, schema markup, performance and analytics across six live websites, and set up the monitoring to keep them healthy.</p><ul class="tags"><li>Technical SEO</li><li>Core Web Vitals</li><li>GA4</li></ul></article>
-      <article class="pcard c-red"><span class="num" aria-hidden="true">5</span><span class="where">ClearRisk</span><h3>AWS-to-Salesforce document linking</h3><p>Helped build a service linking documents in AWS to Salesforce records, with 4–20 file batch upload. Also automated Talend ETL migrations across up to 18 related Salesforce objects.</p><ul class="tags"><li>AWS</li><li>Salesforce</li><li>Talend ETL</li></ul></article>
-      <article class="pcard ask"><h3>Want to hear more?</h3><p>These were built for employers, so the code stays with them. I’m happy to talk through the problems, my role, the decisions I made and what I learned.</p><a class="btn" href="mailto:alextb44@outlook.com">Email me</a></article>
-    </div>
-    <div class="wrap"><p class="hint" aria-hidden="true">Keep scrolling to move through the projects →</p></div>
   </section>
 
   <section class="expand" id="ai"><div class="frame">
@@ -514,40 +544,19 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     <div class="inner"><div class="wrap">
       <p class="eyebrow">How I work</p>
       <h2 class="split">Built by hand, sped up by AI</h2>
-      <p class="lead">This site is hand-written HTML, CSS and JavaScript, with no template or site builder. AI is part of how I work every day, and part of what I build.</p>
+      <p class="lead">This site is hand-written. No template, no builder.</p>
       <div class="trio">
-        <div><h3>AI in the product</h3><p>I build and integrate AI-powered tools and automation that real users rely on.</p></div>
-        <div><h3>AI in the workflow</h3><p>Claude, Cursor and GitHub Copilot help me prototype, test and ship faster.</p></div>
-        <div><h3>People first</h3><p>Eight years leading retail teams taught me how people really use things, and that shapes every screen I build.</p></div>
+        <div><h3>AI in the product</h3><p>AI tools and automation real users rely on.</p></div>
+        <div><h3>AI in the workflow</h3><p>Claude, Cursor and Copilot help me ship faster.</p></div>
+        <div><h3>People first</h3><p>Eight years in retail taught me how people really use things.</p></div>
       </div>
     </div></div>
   </div></section>
 
-  <div class="marquee" aria-hidden="true"><div class="mq-track">
-    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Express</span><span>Figma</span><span>Jest</span><span>Salesforce</span><span>Technical SEO</span><span>AI tools</span>
-    <span>React</span><span>TypeScript</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Express</span><span>Figma</span><span>Jest</span><span>Salesforce</span><span>Technical SEO</span><span>AI tools</span>
-  </div></div>
-
-  <section class="band white" id="skills"><div class="wrap">
-    <p class="eyebrow">03 · Toolkit</p>
-    <h2 class="split">Skills and tools</h2>
-    <p class="lead">Strongest on the front end, comfortable across the stack. Open a group to see everything in it.</p>
-    <div class="acc">
-      <details class="skill"><summary><b>Front end</b></summary><ul class="chips"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive design</li></ul></details>
-      <details class="skill"><summary><b>Back end</b></summary><ul class="chips"><li>Node.js</li><li>Express</li><li>Python</li><li>Java</li><li>REST APIs</li><li>System integrations</li></ul></details>
-      <details class="skill"><summary><b>Data and integration</b></summary><ul class="chips"><li>PostgreSQL</li><li>Salesforce</li><li>Talend ETL</li><li>Data migration</li></ul></details>
-      <details class="skill"><summary><b>Web quality</b></summary><ul class="chips"><li>Technical SEO</li><li>Core Web Vitals</li><li>Accessibility</li><li>Mobile optimization</li><li>GA4</li></ul></details>
-      <details class="skill"><summary><b>AI</b></summary><ul class="chips"><li>AI app development</li><li>AI integration</li><li>Automation</li><li>Claude</li><li>ChatGPT</li><li>Cursor</li><li>GitHub Copilot</li></ul></details>
-      <details class="skill"><summary><b>Cloud, testing and tools</b></summary><ul class="chips"><li>AWS</li><li>Git and GitHub</li><li>Deployment</li><li>Jest</li><li>Debugging</li><li>QA testing</li></ul></details>
-      <details class="skill"><summary><b>Design</b></summary><ul class="chips"><li>Figma</li><li>UI/UX</li><li>Wireframing</li><li>Prototyping</li><li>Graphic design</li></ul></details>
-      <details class="skill"><summary><b>Leadership</b></summary><ul class="chips"><li>Project ownership</li><li>Requirements gathering</li><li>Stakeholder communication</li><li>Team leadership</li><li>Training</li></ul></details>
-    </div>
-  </div></section>
-
   <section class="band t2" id="experience"><div class="wrap">
     <p class="eyebrow">04 · Career</p>
-    <h2 class="split">Experience</h2>
-    <p class="lead">From running retail teams to shipping production software.</p>
+    <h2 class="split">Five years in software. Eight leading people.</h2>
+    <ul class="chips" aria-label="Tools I use"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Python</li><li>Java</li><li>PostgreSQL</li><li>AWS</li><li>Salesforce</li><li>Talend ETL</li><li>Jest</li><li>Technical SEO</li><li>Core Web Vitals</li><li>Accessibility</li><li>Figma</li><li>AI integration</li><li>Claude</li><li>Cursor</li><li>GitHub Copilot</li></ul>
     <div class="exp-grid">
     <div class="tl"><ol>
       <li class="tl-item">
@@ -555,12 +564,12 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
         <h3>Software Developer</h3>
         <p class="co">Keyin College and Keyin Workforce · St. John’s, NL</p>
         <ul>
-          <li><b>AI development:</b> built and integrated AI-powered tools, prototypes and automation.</li>
-          <li><b>Full-stack development:</b> shipped front-end and back-end features, APIs and database integrations.</li>
-          <li><b>Student platforms:</b> built MyKeyin features, digital registration systems and LMS enhancements.</li>
-          <li><b>Websites:</b> built responsive institutional sites and conversion-focused landing pages.</li>
-          <li><b>Audit and overhaul:</b> audited six websites and led the overhaul of their structure, search visibility, performance and tracking.</li>
-          <li><b>Design and ownership:</b> designed interfaces in Figma and led projects from scoping to launch across departments.</li>
+          <li><b>AI:</b> built and integrated AI tools, prototypes and automation.</li>
+          <li><b>Full-stack:</b> front-end and back-end features, APIs and databases.</li>
+          <li><b>Student platforms:</b> MyKeyin, digital registration and LMS.</li>
+          <li><b>Websites:</b> responsive college sites and landing pages.</li>
+          <li><b>Audit:</b> led the overhaul of six live sites.</li>
+          <li><b>Ownership:</b> designed in Figma, led projects from scoping to launch.</li>
         </ul>
       </li>
       <li class="tl-item">
@@ -568,9 +577,9 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
         <h3>Software Developer (contract)</h3>
         <p class="co">ClearRisk</p>
         <ul>
-          <li>Helped build an AWS-to-Salesforce document-linking service, including 4–20 file batch upload.</li>
-          <li>Automated Salesforce data migrations with Talend ETL across up to 18 related objects.</li>
-          <li>Wrote technical documentation and ETL training materials for the team.</li>
+          <li>Helped build AWS-to-Salesforce document linking, with 4–20 file batch upload.</li>
+          <li>Automated Talend ETL migrations across 18 related Salesforce objects.</li>
+          <li>Wrote technical docs and ETL training for the team.</li>
         </ul>
       </li>
       <li class="tl-item">
@@ -578,9 +587,9 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
         <h3>Supervisor, Retail Management and Operations</h3>
         <p class="co">Dominion</p>
         <ul>
-          <li>Led staff and daily operations, including scheduling, timekeeping and delegation.</li>
-          <li>Trained team members on procedures and service standards.</li>
-          <li>Handled inventory, customer service and conflict resolution, and learned how real users behave.</li>
+          <li>Led staff, scheduling and daily operations.</li>
+          <li>Trained the team on procedures and service standards.</li>
+          <li>Customer service, inventory and conflict resolution.</li>
         </ul>
       </li>
       <li class="tl-item" style="padding-bottom:0">
@@ -615,22 +624,6 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     </div>
   </div></section>
 
-  <section class="band white" id="about"><div class="wrap">
-    <div class="about">
-      <img src="alex-bristow.jpg" width="168" height="168" alt="Alex Bristow" loading="lazy" decoding="async">
-      <div class="text">
-        <p class="eyebrow">05 · About</p>
-        <h2 class="split">Why I’m worth the interview</h2>
-        <p>I came to software after eight years leading retail teams at Dominion, where I learned to stay calm under pressure, explain things clearly and watch how people really use things.</p>
-        <p>Since finishing my diploma at Keyin College in 2021, I’ve built software at ClearRisk and then spent three and a half years as a developer at Keyin, owning projects from scoping to launch. Now I’m looking for a junior to intermediate role, on-site in St. John’s or remote in Canada, where I can contribute from day one and keep growing.</p>
-      </div>
-    </div>
-    <div class="trio" style="margin-top:2.5rem">
-      <div><h3>End-to-end ownership</h3><p>Scoping, design, build and launch, across the front end, back end and data.</p></div>
-      <div><h3>Clear communication</h3><p>I can explain technical work to non-technical people, and I listen to them.</p></div>
-      <div><h3>Practical AI</h3><p>I build AI features into real products and use AI tools to ship faster.</p></div>
-    </div>
-  </div></section>
 </main>
 
 <footer id="contact">
@@ -650,8 +643,8 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     <path d="M0 300 C160 284 300 262 420 258 S580 266 640 262 V300Z" fill="#1B3646"/>
   </svg>
   <div class="wrap">
-    <h2 class="split">Let’s talk.</h2>
-    <p>I’m available now for junior to intermediate developer roles, on-site in St. John’s, Newfoundland and Labrador, or remote across Canada. Email is the fastest way to reach me.</p>
+    <h2 class="split">Need someone to own the build?</h2>
+    <p>Available now. On-site in St. John’s or remote across Canada.</p>
     <a class="mail" href="mailto:alextb44@outlook.com">alextb44@outlook.com</a>
     <div class="links">
       <a href="Alex_Bristow_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -661,6 +654,8 @@ app.post(<span class="s">"/api/register"</span>, validate(schema), <span class="
     <small>© 2026 Alex Bristow · Full-stack software developer · St. John’s, Newfoundland and Labrador, Canada</small>
   </div>
 </footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle" data-lenis-prevent><button class="x" id="x" type="button" aria-label="Close">✕</button><div class="dlg" id="dlgBody"></div></dialog>
 
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>

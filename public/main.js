@@ -15,6 +15,46 @@
   document.querySelectorAll("main section[id],main > .hero2").forEach(function(s){io.observe(s)});
 })();
 
+/* Preview pop-ups and the site rail: work with or without the animation libraries */
+(function(){
+  var dlg=document.getElementById("dlg"),body=document.getElementById("dlgBody");
+  if(!dlg||!dlg.showModal)return;
+  var house='<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 40 60 8l50 32v32H10z" fill="var(--c)"/><rect x="28" y="46" width="16" height="16" fill="#FFD76A"/><rect x="76" y="46" width="16" height="16" fill="#FFD76A"/></svg>';
+  var P=[
+    {c:"c-yellow",org:"Keyin College",h:"AI tools and automation",d:"AI-powered tools, prototypes and automation for real staff and students, built into the systems they already use.",pts:["Prototype to launch","Integrated with existing Keyin systems","Automation that cuts manual work"],tags:"AI integration · Prototyping · Automation"},
+    {c:"c-red",org:"Keyin College",h:"MyKeyin student app",d:"The app students use for registration, accounts and micro-credential tracking.",pts:["Features across front end and back end","APIs and database integration","Micro-credential tracking"],tags:"Full-stack · APIs · Databases"},
+    {c:"c-teal",org:"Keyin Workforce",h:"Digital registration",d:"Online sign-up for micro-credential and international students, plus LMS enhancements.",pts:["Micro-credential sign-up","International student sign-up","LMS enhancements"],tags:"Workflows · Forms · LMS"},
+    {c:"c-blue",org:"ClearRisk",h:"AWS-to-Salesforce document linking",d:"A service linking AWS documents to Salesforce records, plus automated Talend migrations.",pts:["4–20 file batch upload","Talend ETL across 18 related objects","Technical docs and ETL training"],tags:"AWS · Salesforce · Talend ETL"}
+  ];
+  var S=[
+    {h:"Keyin College",u:"https://keyin.com/college",d:"The main college site for programs, admissions and student services. Hub of the overhaul."},
+    {h:"Keyin International",u:"https://keyininternational.com/",d:"Recruits international students to study in Newfoundland and Labrador."},
+    {h:"Keyin HSW",u:"https://hsw.keyin.com/",d:"Program site built to turn visitors into applicants."},
+    {h:"Keyin EDANL",u:"https://edanl.keyin.com/",d:"Program site with clear, direct paths to apply."},
+    {h:"NLDA × Keyin: Dental Office Administration",u:"https://nlda-doa.keyin.com/",d:"Landing page for a free dental workforce micro-credential, built with the NL Dental Association."},
+    {h:"NLDA × Keyin: Orthodontic",u:"https://nlda-ortho.keyin.com/",d:"Landing page for an orthodontic micro-credential, built with the NL Dental Association."}
+  ];
+  var fixed=["<b>Structure:</b> cleaner URLs, 301s, canonicals, sitemap","<b>Search:</b> schema, titles and meta, Search Console","<b>Speed:</b> Core Web Vitals and mobile fixes","<b>Tracking:</b> GA4 and Meta Pixel verified, Clarity and New Relic added","<b>Leads:</b> clearer calls to action, tap-to-call, campus URLs"];
+  function open(art,small,h,d,pts,actions){
+    body.className=art?"dlg":"dlg solo";dlg.classList.toggle("narrow",!art);
+    body.innerHTML=art+'<div class="bd"><small>'+small+'</small><h3 id="dlgTitle">'+h+'</h3><p>'+d+'</p><ul><li>'+pts.join("</li><li>")+'</li></ul><div class="cta">'+actions+'</div></div>';
+    if(!dlg.open)dlg.showModal();
+    if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches)gsap.from(body,{opacity:0,y:24,duration:.6,ease:"power3.out"});
+  }
+  function site(i){
+    var o=S[i];
+    open("","Part of the six-site overhaul",o.h,o.d,fixed,'<a class="btn primary" href="'+o.u+'" target="_blank" rel="noopener">Visit live site ↗</a><button class="btn" type="button" data-next="'+((i+1)%S.length)+'">Next site →</button>');
+  }
+  document.addEventListener("click",function(e){
+    var p=e.target.closest("[data-p]"),s=e.target.closest("[data-s]"),n=e.target.closest("[data-next]");
+    if(p){var o=P[+p.dataset.p];open('<div class="art '+o.c+'">'+house+'</div>',o.org,o.h,o.d,o.pts,'<span class="tagline">'+o.tags+'</span>')}
+    if(s)site(+s.dataset.s);
+    if(n){site(+n.dataset.next);body.querySelector("[data-next]").focus()}
+  });
+  document.getElementById("x").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+})();
+
 addEventListener("DOMContentLoaded",function(){
   try{
     if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -27,6 +67,8 @@ addEventListener("DOMContentLoaded",function(){
       lenis.on("scroll",ScrollTrigger.update);
       gsap.ticker.add(function(t){lenis.raf(t*1000)});
       gsap.ticker.lagSmoothing(0);
+      var dlg=document.getElementById("dlg");
+      if(dlg)dlg.addEventListener("toggle",function(){if(dlg.open)lenis.stop();else lenis.start()});
       document.querySelectorAll('a[href^="#"]').forEach(function(a){
         a.addEventListener("click",function(e){
           var id=a.getAttribute("href"),t=id==="#top"?0:document.querySelector(id);
@@ -36,18 +78,14 @@ addEventListener("DOMContentLoaded",function(){
       });
     }
 
-    /* Hero: parallax, code card types in */
+    /* Hero: parallax, about card rises in */
     var hero=document.getElementById("hero");
     document.querySelectorAll(".layer").forEach(function(l){
       gsap.to(l,{y:function(){return hero.offsetHeight*parseFloat(l.dataset.speed)},ease:"none",
         scrollTrigger:{trigger:hero,start:"top top",end:"bottom top",scrub:true}});
     });
     gsap.to("[data-copy]",{y:-80,opacity:0,ease:"none",scrollTrigger:{trigger:hero,start:"top top",end:"70% top",scrub:true}});
-    var cc=document.querySelector(".codecard");
-    if(cc&&getComputedStyle(cc).display!=="none"){
-      gsap.from(cc,{y:40,opacity:0,duration:1,ease:"power3.out",delay:.3});
-      gsap.from(cc.querySelectorAll(".l"),{opacity:0,x:-8,duration:.35,stagger:.16,delay:.7,ease:"power2.out"});
-    }
+    gsap.from(".me",{y:40,opacity:0,duration:1,ease:"power3.out",delay:.3});
 
     /* Headings rise in word by word */
     document.querySelectorAll(".split").forEach(function(h){
@@ -78,72 +116,29 @@ addEventListener("DOMContentLoaded",function(){
       gsap.fromTo(c,{y:60},{y:-60,ease:"none",scrollTrigger:{trigger:c.parentNode.parentNode,start:"top bottom",end:"bottom top",scrub:true}});
     });
 
-    /* Site list and cards */
-    gsap.from(".sites li",{x:-50,opacity:0,duration:.7,ease:"power3.out",stagger:.08,scrollTrigger:{trigger:".sites",start:"top 85%"}});
+    /* Cards and rows rise in */
     gsap.set(".reveal",{y:56,opacity:0});
     ScrollTrigger.batch(".reveal",{start:"top 92%",once:true,onEnter:function(b){
       gsap.to(b,{y:0,opacity:1,duration:.85,ease:"power3.out",stagger:.12,overwrite:true});
     }});
 
-    /* Projects: horizontal on large screens, icebergs drift behind */
-    var mm=gsap.matchMedia();
-    mm.add("(min-width: 64rem)",function(){
-      var sec=document.getElementById("projects"),track=sec.querySelector(".track");
-      sec.classList.add("hs");
-      var dist=function(){return Math.max(0,track.scrollWidth-innerWidth)};
-      var st={trigger:sec,start:"top top",end:function(){return "+="+dist()},scrub:1,invalidateOnRefresh:true};
-      var tw=gsap.to(track,{x:function(){return -dist()},ease:"none",scrollTrigger:Object.assign({pin:true},st)});
-      gsap.to(".bergs",{x:-260,ease:"none",scrollTrigger:Object.assign({},st)});
-      sec.querySelectorAll(".pcard").forEach(function(c){
-        gsap.from(c,{y:70,rotate:3,opacity:.25,ease:"none",
-          scrollTrigger:{trigger:c,containerAnimation:tw,start:"left 100%",end:"left 65%",scrub:true}});
-        var n=c.querySelector(".num");
-        if(n)gsap.fromTo(n,{xPercent:40},{xPercent:-40,ease:"none",
-          scrollTrigger:{trigger:c,containerAnimation:tw,start:"left right",end:"right left",scrub:true}});
-      });
-      return function(){sec.classList.remove("hs")};
-    });
-    mm.add("(max-width: 63.99rem)",function(){
-      gsap.utils.toArray(".pcard").forEach(function(c){
-        gsap.from(c,{y:60,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:c,start:"top 90%"}});
-      });
-      gsap.fromTo(".bergs",{x:60},{x:-60,ease:"none",scrollTrigger:{trigger:"#projects",start:"top bottom",end:"bottom top",scrub:true}});
-    });
+    gsap.fromTo(".bergs",{x:60},{x:-60,ease:"none",scrollTrigger:{trigger:"#projects",start:"top bottom",end:"bottom top",scrub:true}});
 
     /* AI section expands */
     gsap.fromTo(".frame",{clipPath:"inset(5% 4% 5% 4% round 24px)"},{clipPath:"inset(0% 0% 0% 0% round 0px)",ease:"none",
       scrollTrigger:{trigger:".expand",start:"top 85%",end:"top 5%",scrub:true}});
     gsap.from(".frame .trio>div",{y:50,opacity:0,stagger:.15,duration:.8,ease:"power3.out",scrollTrigger:{trigger:".frame .trio",start:"top 85%"}});
 
-    /* Marquee speeds up with scrolling */
-    var loop=gsap.to(".mq-track",{xPercent:-50,ease:"none",duration:32,repeat:-1});
-    ScrollTrigger.create({start:0,end:"max",onUpdate:function(s){
-      var v=Math.min(Math.abs(s.getVelocity())/350,6);
-      gsap.to(loop,{timeScale:1+v,duration:.25,overwrite:true,onComplete:function(){gsap.to(loop,{timeScale:1,duration:1.2})}});
-    }});
-
-    /* Skills: groups rise, chips pop when opened */
-    gsap.from(".skill",{y:30,opacity:0,duration:.6,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:".acc",start:"top 88%"}});
-    var rt;
-    document.querySelectorAll(".skill").forEach(function(d){
-      d.addEventListener("toggle",function(){
-        if(d.open)gsap.from(d.querySelectorAll(".chips li"),{y:10,opacity:0,duration:.35,stagger:.03,ease:"power2.out"});
-        clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},400);
-      });
-    });
-
     /* Experience: timeline draws, lighthouse beam sweeps */
     gsap.fromTo(".tl .fill",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".tl",start:"top 70%",end:"bottom 75%",scrub:true}});
     gsap.utils.toArray(".tl-item").forEach(function(it){
       ScrollTrigger.create({trigger:it,start:"top 70%",onEnter:function(){it.classList.add("lit")},onLeaveBack:function(){it.classList.remove("lit")}});
-      gsap.from(it.children,{x:30,opacity:0,duration:.7,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:it,start:"top 82%"}});
+      gsap.from(it.children,{y:20,opacity:0,duration:.7,ease:"power3.out",stagger:.06,scrollTrigger:{trigger:it,start:"top 82%"}});
     });
     gsap.fromTo(".beam",{rotation:-24,svgOrigin:"120 102"},{rotation:20,svgOrigin:"120 102",ease:"none",
       scrollTrigger:{trigger:"#experience",start:"top bottom",end:"bottom top",scrub:true}});
 
-    /* About and footer */
-    gsap.from(".about img",{scale:.6,rotate:-10,opacity:0,duration:1.1,ease:"back.out(1.6)",scrollTrigger:{trigger:".about",start:"top 80%"}});
-    gsap.from("#about .trio>div",{y:40,opacity:0,stagger:.12,duration:.8,ease:"power3.out",scrollTrigger:{trigger:"#about .trio",start:"top 90%"}});
+    /* Footer */
     gsap.from(".signal",{y:80,opacity:0,duration:1.4,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 85%"}});
     gsap.from("footer p,footer .mail,footer .links a",{y:30,opacity:0,stagger:.08,duration:.8,ease:"power3.out",scrollTrigger:{trigger:"footer",start:"top 75%"}});
 
